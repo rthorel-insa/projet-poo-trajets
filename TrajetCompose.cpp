@@ -35,6 +35,7 @@ TrajetCompose::TrajetCompose(TrajetSimple **listeTrajetsSimple_p, int nbSousTraj
 #ifdef MAP
     cout << "Appel au constructeur de <TrajetCompose>" << endl;
 #endif
+    nbSousTrajets = nbSousTrajets_p;
     CelluleTrajetSimple *celluleActuelle = new CelluleTrajetSimple;
     celluleActuelle->trajet = listeTrajetsSimple_p[0];
     celluleActuelle->suivant = NULL;
@@ -65,6 +66,17 @@ TrajetCompose::~TrajetCompose()
 #ifdef MAP
     cout << "Appel au destructeur de <TrajetCompose>" << endl;
 #endif
+    // Parcours et libération de la liste chaînée de CelluleTrajetSimple
+    CelluleTrajetSimple *courant = ensembleTrajetsSimples;
+    while (courant != NULL)
+    {
+        CelluleTrajetSimple *suivant = courant->suivant;
+        // Si TrajetCompose est propriétaire des TrajetSimple, décommenter la ligne suivante :
+        // delete courant->trajet;
+        delete courant;
+        courant = suivant;
+    }
+    ensembleTrajetsSimples = NULL;
 } //----- Fin de ~TrajetCompose
 
 //------------------------------------------------------------------ PRIVE
