@@ -1,29 +1,29 @@
 /*************************************************************************
-                           Xxx  -  description
+                           Catalogue  -  description
                              -------------------
     début                : $DATE$
     copyright            : (C) $YEAR$ par $AUTHOR$
     e-mail               : $EMAIL$
 *************************************************************************/
 
-//---------- Interface de la classe <Xxx> (fichier Xxx.h) ----------------
-#if !defined(XXX_H)
-#define XXX_H
+//---------- Interface de la classe <Catalogue> (fichier Catalogue.h) ----------------
+#if !defined(Catalogue_H)
+#define Catalogue_H
 
 //--------------------------------------------------- Interfaces utilisées
 #include "Trajet.h"
-
 //------------------------------------------------------------- Constantes
 
 //------------------------------------------------------------------ Types
-typedef struct celluleTrajet
+typedef struct CelluleTrajet
 {
-    Trajet* trajet;
-    
-}
+    Trajet *trajet;
+    struct CelluleTrajet *suivant;
+
+} CelluleTrajet;
 
 //------------------------------------------------------------------------
-// Rôle de la classe <Xxx>
+// Rôle de la classe <Catalogue>
 //
 //
 //------------------------------------------------------------------------
@@ -59,9 +59,9 @@ protected:
     //----------------------------------------------------- Méthodes protégées
 
     //----------------------------------------------------- Attributs protégés
+    CelluleTrajet *ensembleTrajets;
+    int nbTrajets;
 
+    //-------------------------------- Autres définitions dépendantes de <Catalogue>
 };
-
-//-------------------------------- Autres définitions dépendantes de <Xxx>
-
-#endif // XXX_H
+#endif // Catalogue_H

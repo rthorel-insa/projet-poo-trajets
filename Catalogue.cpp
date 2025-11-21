@@ -37,6 +37,8 @@ Catalogue::Catalogue()
 #ifdef MAP
     cout << "Appel au constructeur de <Trajet>" << endl;
 #endif
+    nbTrajets = 0;
+    ensembleTrajets = NULL;
 } //----- Fin de Trajet
 
 Catalogue::~Catalogue()
@@ -46,6 +48,14 @@ Catalogue::~Catalogue()
 #ifdef MAP
     cout << "Appel au destructeur de <Trajet>" << endl;
 #endif
+    CelluleTrajet *courant = ensembleTrajets;
+    while (courant != NULL)
+    {
+        CelluleTrajet *suivant = courant->suivant;
+        delete courant;
+        courant = suivant;
+    }
+    ensembleTrajets = NULL;
 } //----- Fin de ~Trajet
 
 //------------------------------------------------------------------ PRIVE
