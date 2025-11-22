@@ -34,7 +34,7 @@ class TrajetCompose : public Trajet
 public:
     //----------------------------------------------------- Méthodes publiques
     // type Méthode ( liste des paramètres );
-    void afficheTrajet() const;
+    void AfficheTrajet() const override; // Toujours utiliser override sur les méthodes qui redéfinissent une méthode d’une classe mère.
     // Mode d'emploi :
     //
     // Contrat :
@@ -47,7 +47,7 @@ public:
     // Contrat :
     //
 
-    ~TrajetCompose();
+    ~TrajetCompose() override;
     // Mode d'emploi :
     //
     // Contrat :

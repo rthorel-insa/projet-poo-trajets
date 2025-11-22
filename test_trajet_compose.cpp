@@ -29,5 +29,5 @@ int main()
 
     TrajetCompose TC1(listeTS, nb);
 
-    TC1.afficheTrajet();
+    TC1.AfficheTrajet();
 }

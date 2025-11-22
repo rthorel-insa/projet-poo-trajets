@@ -28,22 +28,22 @@ using namespace std;
 //
 //{
 //} //----- Fin de Méthode
-char *TrajetSimple::getDepart() const
+char *TrajetSimple::GetDepart() const
 {
     return depart;
 } //----- Fin de Méthode
 
-char *TrajetSimple::getArrivee() const
+char *TrajetSimple::GetArrivee() const
 {
     return arrivee;
 } //----- Fin de Méthode
 
-char *TrajetSimple::getMoyen() const
+char *TrajetSimple::GetMoyen() const
 {
     return moyen;
 } //----- Fin de Méthode
 
-void TrajetSimple::afficheTrajet() const
+void TrajetSimple::AfficheTrajet() const
 {
     cout << "de " << depart << " à " << arrivee << " en " << moyen << endl;
 }

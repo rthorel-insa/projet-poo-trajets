@@ -12,6 +12,8 @@
 
 //--------------------------------------------------- Interfaces utilisées
 #include "Trajet.h"
+#include "TrajetSimple.h"
+#include "TrajetCompose.h"
 //------------------------------------------------------------- Constantes
 
 //------------------------------------------------------------------ Types
@@ -35,6 +37,13 @@ class Catalogue
 public:
     //----------------------------------------------------- Méthodes publiques
     // type Méthode ( liste des paramètres );
+
+    void AfficherCatalogue() const;
+    // Mode d'emploi :
+    //
+    // Contrat :
+
+    void AjouterTrajet(Trajet Traj);
     // Mode d'emploi :
     //
     // Contrat :

@@ -17,6 +17,8 @@ using namespace std;
 //------------------------------------------------------ Include personnel
 #include "Trajet.h"
 #include "Catalogue.h"
+#include "TrajetCompose.h"
+#include "TrajetSimple.h"
 
 //------------------------------------------------------------- Constantes
 
@@ -24,10 +26,40 @@ using namespace std;
 
 //----------------------------------------------------- Méthodes publiques
 // type Trajet::Méthode ( liste des paramètres )
+void Catalogue::AjouterTrajet(Trajet Traj)
 // Algorithme :
 //
-//{
-//} //----- Fin de Méthode
+{
+    nbTrajets++;
+    CelluleTrajet *nouveau = new CelluleTrajet;
+    nouveau->trajet = &Traj;
+    nouveau->suivant = NULL;
+    // 1er trajet de la liste
+    if (ensembleTrajets == NULL)
+    {
+        ensembleTrajets = nouveau;
+    }
+    // Trajet quelconque
+    else
+    {
+        CelluleTrajet *courant = ensembleTrajets;
+        while(courant->suivant != NULL)
+        {
+            courant = courant->suivant;
+        }
+        courant->suivant = nouveau;    
+    }
+}
+//----- Fin de Méthode
+
+void Catalogue::AfficherCatalogue() const
+{
+    CelluleTrajet* courant = ensembleTrajets;
+    while (courant != NULL)
+    {
+        courant->trajet->AfficheTrajet();
+    }
+}
 
 //-------------------------------------------- Constructeurs - destructeur
 Catalogue::Catalogue()

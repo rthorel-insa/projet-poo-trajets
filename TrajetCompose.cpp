@@ -17,6 +17,7 @@ using namespace std;
 //------------------------------------------------------ Include personnel
 #include "TrajetCompose.h"
 #include "Trajet.h"
+#include "TrajetSimple.h"
 
 //------------------------------------------------------------- Constantes
 
@@ -24,14 +25,14 @@ using namespace std;
 
 //----------------------------------------------------- Méthodes publiques
 // type TrajetCompose::Méthode ( liste des paramètres )
-void TrajetCompose::afficheTrajet() const
+void TrajetCompose::AfficheTrajet() const
 // Algorithme :
 //
 {
     CelluleTrajetSimple *courant = ensembleTrajetsSimples;
     while (courant != NULL)
     {
-        cout << "de " << (courant->trajet)->getDepart() << " à " << (courant->trajet)->getArrivee() << " en " << (courant->trajet)->getMoyen();
+        cout << "de " << (courant->trajet)->GetDepart() << " à " << (courant->trajet)->GetArrivee() << " en " << (courant->trajet)->GetMoyen();
         courant = courant->suivant;
         if (courant != NULL)
         {
@@ -59,7 +60,7 @@ TrajetCompose::TrajetCompose(TrajetSimple *listeTrajetsSimple_p, int nbSousTraje
     for (int i = 1; i < nbSousTrajets; i++)
     {
         // On vérifie que le trajet composé est cohérent
-        if (celluleActuelle->trajet->getArrivee() == listeTrajetsSimple_p[i].getDepart())
+        if (celluleActuelle->trajet->GetArrivee() == listeTrajetsSimple_p[i].GetDepart())
         {
             CelluleTrajetSimple *celluleSuivante = new CelluleTrajetSimple;
             celluleActuelle->suivant = celluleSuivante;

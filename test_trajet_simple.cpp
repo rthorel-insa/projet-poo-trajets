@@ -15,9 +15,9 @@ int main()
 
     TrajetSimple TS1(dep,arr,moy);
 
-    cout << TS1.getDepart() << endl;
-    cout << TS1.getArrivee() << endl;
-    cout << TS1.getMoyen() << endl;
-    TS1.afficheTrajet();
+    cout << TS1.GetDepart() << endl;
+    cout << TS1.GetArrivee() << endl;
+    cout << TS1.GetMoyen() << endl;
+    TS1.AfficheTrajet();
 
 }

@@ -7,8 +7,8 @@
 *************************************************************************/
 
 //---------- Interface de la classe <Xxx> (fichier Xxx.h) ----------------
-#if !defined(XXX_H)
-#define XXX_H
+#if !defined(Trajet_h)
+#define Trajet_h
 
 //--------------------------------------------------- Interfaces utilisées
 
@@ -29,8 +29,10 @@ class Trajet
 public:
     //----------------------------------------------------- Méthodes publiques
     // type Méthode ( liste des paramètres );
-    // Mode d'emploi :
-    //
+
+    virtual void AfficheTrajet() const = 0;
+    // Mode d'emploi : Méthode purement virtuelle (pas d'implémentation) permet uniquement de se diriger vers la méthode correspondant au type de classe
+    // Que dans le .h car purement virtuelle
     // Contrat :
 
     //-------------------------------------------- Constructeurs - destructeur
