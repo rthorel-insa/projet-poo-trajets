@@ -16,6 +16,7 @@ using namespace std;
 
 //------------------------------------------------------ Include personnel
 #include "TrajetCompose.h"
+#include "Trajet.h"
 
 //------------------------------------------------------------- Constantes
 
@@ -30,7 +31,7 @@ void TrajetCompose::afficheTrajet() const
     CelluleTrajetSimple *courant = ensembleTrajetsSimples;
     while (courant != NULL)
     {
-        cout << "de " << (courant->trajet).getDepart() << " à " << (courant->trajet).getArrivee() << " en " << (courant->trajet).getMoyen();
+        cout << "de " << (courant->trajet)->getDepart() << " à " << (courant->trajet)->getArrivee() << " en " << (courant->trajet)->getMoyen();
         courant = courant->suivant;
         if (courant != NULL)
         {
@@ -51,17 +52,18 @@ TrajetCompose::TrajetCompose(TrajetSimple *listeTrajetsSimple_p, int nbSousTraje
 #endif
     nbSousTrajets = nbSousTrajets_p;
     CelluleTrajetSimple *celluleActuelle = new CelluleTrajetSimple;
-    celluleActuelle->trajet = listeTrajetsSimple_p[0];
+    celluleActuelle->trajet = &listeTrajetsSimple_p[0];
     celluleActuelle->suivant = NULL;
+    ensembleTrajetsSimples = celluleActuelle;
 
     for (int i = 1; i < nbSousTrajets; i++)
     {
         // On vérifie que le trajet composé est cohérent
-        if (celluleActuelle->trajet->getArrivee() == listeTrajetsSimple_p[i]->getDepart())
+        if (celluleActuelle->trajet->getArrivee() == listeTrajetsSimple_p[i].getDepart())
         {
             CelluleTrajetSimple *celluleSuivante = new CelluleTrajetSimple;
             celluleActuelle->suivant = celluleSuivante;
-            celluleSuivante->trajet = listeTrajetsSimple_p[i];
+            celluleSuivante->trajet = &listeTrajetsSimple_p[i];
             celluleSuivante->suivant = NULL;
             celluleActuelle = celluleSuivante;
         }
@@ -71,6 +73,7 @@ TrajetCompose::TrajetCompose(TrajetSimple *listeTrajetsSimple_p, int nbSousTraje
             break;
         }
     }
+
 } //----- Fin de TrajetCompose
 
 TrajetCompose::~TrajetCompose()

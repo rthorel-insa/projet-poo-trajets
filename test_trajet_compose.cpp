@@ -25,7 +25,7 @@ int main()
     TrajetSimple TS3(arr2, arr3, moy3);
 
     int nb = 3;
-    TrajetSimple* listeTS[nb] = {TS1, TS2, TS3};
+    TrajetSimple listeTS[3] = {TS1, TS2, TS3}; // On ne peut pas faire liste[nb] car on ne peut pas mettre de variable en paramètre
 
     TrajetCompose TC1(listeTS, nb);
 

@@ -41,7 +41,7 @@ public:
     //
 
     //-------------------------------------------- Constructeurs - destructeur
-    TrajetCompose(TrajetSimple *listeTrajetsSimple_p, int nbSousTrajets_p)
+    TrajetCompose(TrajetSimple *listeTrajetsSimple_p, int nbSousTrajets_p);
     // Mode d'emploi :
     //
     // Contrat :
