@@ -23,12 +23,26 @@ using namespace std;
 
 //----------------------------------------------------- Méthodes publiques
 // type TrajetCompose::Méthode ( liste des paramètres )
+void TrajetCompose::afficheTrajet() const
 // Algorithme :
 //
-//{
-//} //----- Fin de Méthode
+{
+    CelluleTrajetSimple *courant = ensembleTrajetsSimples;
+    while (courant != NULL)
+    {
+        cout << "de " << (courant->trajet).getDepart() << " à " << (courant->trajet).getArrivee() << " en " << (courant->trajet).getMoyen();
+        courant = courant->suivant;
+        if (courant != NULL)
+        {
+            cout << " - ";
+        }
+    }
+    cout << endl;
+}
+//----- Fin de Méthode
+
 //-------------------------------------------- Constructeurs - destructeur
-TrajetCompose::TrajetCompose(TrajetSimple **listeTrajetsSimple_p, int nbSousTrajets_p)
+TrajetCompose::TrajetCompose(TrajetSimple *listeTrajetsSimple_p, int nbSousTrajets_p)
 // Algorithme :
 //
 {

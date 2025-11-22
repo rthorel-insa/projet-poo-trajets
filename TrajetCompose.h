@@ -34,19 +34,18 @@ class TrajetCompose : public Trajet
 public:
     //----------------------------------------------------- Méthodes publiques
     // type Méthode ( liste des paramètres );
+    void afficheTrajet() const;
     // Mode d'emploi :
     //
     // Contrat :
     //
 
     //-------------------------------------------- Constructeurs - destructeur
-    TrajetCompose(TrajetSimple **listeTrajetsSimple_p, int nbSousTrajets_p) : nbSousTrajets(nbSousTrajets_p)
+    TrajetCompose(TrajetSimple *listeTrajetsSimple_p, int nbSousTrajets_p)
     // Mode d'emploi :
     //
     // Contrat :
     //
-    {
-    }
 
     ~TrajetCompose();
     // Mode d'emploi :

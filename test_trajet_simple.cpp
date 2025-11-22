@@ -19,4 +19,5 @@ int main()
     cout << TS1.getArrivee() << endl;
     cout << TS1.getMoyen() << endl;
     TS1.afficheTrajet();
+
 }
