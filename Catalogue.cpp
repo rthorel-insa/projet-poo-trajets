@@ -26,13 +26,13 @@ using namespace std;
 
 //----------------------------------------------------- Méthodes publiques
 // type Trajet::Méthode ( liste des paramètres )
-void Catalogue::AjouterTrajet(Trajet Traj)
+void Catalogue::AjouterTrajet(Trajet *Traj)
 // Algorithme :
 //
 {
     nbTrajets++;
     CelluleTrajet *nouveau = new CelluleTrajet;
-    nouveau->trajet = &Traj;
+    nouveau->trajet = Traj;
     nouveau->suivant = NULL;
     // 1er trajet de la liste
     if (ensembleTrajets == NULL)
@@ -43,21 +43,22 @@ void Catalogue::AjouterTrajet(Trajet Traj)
     else
     {
         CelluleTrajet *courant = ensembleTrajets;
-        while(courant->suivant != NULL)
+        while (courant->suivant != NULL)
         {
             courant = courant->suivant;
         }
-        courant->suivant = nouveau;    
+        courant->suivant = nouveau;
     }
 }
 //----- Fin de Méthode
 
 void Catalogue::AfficherCatalogue() const
 {
-    CelluleTrajet* courant = ensembleTrajets;
+    CelluleTrajet *courant = ensembleTrajets;
     while (courant != NULL)
     {
         courant->trajet->AfficheTrajet();
+        courant = courant->suivant;
     }
 }
 

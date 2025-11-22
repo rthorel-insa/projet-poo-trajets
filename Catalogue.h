@@ -43,7 +43,7 @@ public:
     //
     // Contrat :
 
-    void AjouterTrajet(Trajet Traj);
+    void AjouterTrajet(Trajet *Traj);
     // Mode d'emploi :
     //
     // Contrat :

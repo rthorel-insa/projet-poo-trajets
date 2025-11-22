@@ -22,7 +22,7 @@ int main()
     char arr3[] = "Allez l'ASSE";
     char moy3[] = "Stassin";
 
-    TrajetSimple TS1(dep,arr,moy);
+    TrajetSimple TS1(dep, arr, moy);
     TrajetSimple TS2(arr, arr2, moy2);
     TrajetSimple TS3(arr2, arr3, moy3);
 
@@ -36,16 +36,16 @@ int main()
     char arr4[] = "Belfort";
     char moy4[] = "Voiture";
 
-    TrajetSimple TS4(dep4,arr4,moy4);
+    TrajetSimple TS4(dep4, arr4, moy4);
     TrajetSimple TS5(dep, arr2, moy2);
 
     // Création du catalogue
     Catalogue Catalog; // sans () car sinon le compilo croit que c'est une fonction je crois
 
     // Ajout dans le catalogue
-    Catalog.AjouterTrajet(TC1);
-    Catalog.AjouterTrajet(TS4);
-    Catalog.AjouterTrajet(TS5);
+    Catalog.AjouterTrajet(&TC1);
+    Catalog.AjouterTrajet(&TS4);
+    Catalog.AjouterTrajet(&TS5);
 
     // Affichage du catalogue
     Catalog.AfficherCatalogue();
