@@ -34,19 +34,25 @@ public:
     // Contrat :
     //
 
-    char *getDepart();
+    char *getDepart() const;
     // Mode d'emploi :
     //
     // Contrat :
     //
 
-    char *getArrivee();
+    char *getArrivee() const;
     // Mode d'emploi :
     //
     // Contrat :
     //
 
-    char *getMoyen();
+    char *getMoyen() const;
+    // Mode d'emploi :
+    //
+    // Contrat :
+    //
+
+    void afficheTrajet() const; 
     // Mode d'emploi :
     //
     // Contrat :
@@ -58,8 +64,7 @@ public:
     //
     // Contrat :
     //
-    {
-    }
+    {}
 
     ~TrajetSimple();
     // Mode d'emploi :

@@ -16,6 +16,7 @@ using namespace std;
 
 //------------------------------------------------------ Include personnel
 #include "TrajetSimple.h"
+#include "Trajet.h"
 
 //------------------------------------------------------------- Constantes
 
@@ -27,30 +28,28 @@ using namespace std;
 //
 //{
 //} //----- Fin de Méthode
-char *TrajetSimple::getDepart()
+char *TrajetSimple::getDepart() const
 {
     return depart;
 } //----- Fin de Méthode
 
-char *TrajetSimple::getArrivee()
+char *TrajetSimple::getArrivee() const
 {
     return arrivee;
 } //----- Fin de Méthode
 
-char *TrajetSimple::getMoyen()
+char *TrajetSimple::getMoyen() const
 {
     return moyen;
 } //----- Fin de Méthode
 
-//-------------------------------------------- Constructeurs - destructeur
-TrajetSimple::TrajetSimple(char *depart, char *arrivee, char *moyen)
-// Algorithme :
-//
+void TrajetSimple::afficheTrajet() const
 {
-#ifdef MAP
-    cout << "Appel au constructeur de <TrajetSimple>" << endl;
-#endif
-} //----- Fin de TrajetSimple
+    cout << "de " << depart << " à " << arrivee << " en " << moyen << endl;
+}
+
+//-------------------------------------------- Constructeurs - destructeur
+// Constructeur inline dans le .h donc on doit pas le redéfinir dans le .cpp
 
 TrajetSimple::~TrajetSimple()
 // Algorithme :
