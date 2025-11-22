@@ -1,0 +1,7 @@
+# Ignore compiled object files
+*.o
+
+# (Optional) ignore other build artifacts
+*.obj
+*.exe
+*.pdb
