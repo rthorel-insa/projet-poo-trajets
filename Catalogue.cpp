@@ -55,10 +55,13 @@ void Catalogue::AjouterTrajet(Trajet *Traj)
 void Catalogue::AfficherCatalogue() const
 {
     CelluleTrajet *courant = ensembleTrajets;
+    int count = 1;
     while (courant != NULL)
     {
+        cout << count << " : ";
         courant->trajet->AfficheTrajet();
         courant = courant->suivant;
+        count++;
     }
 }
 

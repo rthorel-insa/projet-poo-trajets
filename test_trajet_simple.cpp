@@ -12,8 +12,9 @@ int main()
     char dep[] = "Valence";
     char arr[] = "Cherbourg";
     char moy[] = "Velo";
+    char name[] = "TS1";
 
-    TrajetSimple TS1(dep,arr,moy);
+    TrajetSimple TS1(name, dep,arr,moy);
 
     cout << TS1.GetDepart() << endl;
     cout << TS1.GetArrivee() << endl;

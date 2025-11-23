@@ -29,13 +29,15 @@ using namespace std;
 //} //----- Fin de Méthode
 
 //-------------------------------------------- Constructeurs - destructeur
-Trajet::Trajet()
+Trajet::Trajet(char* name_p)
 // Algorithme :
 //
 {
 #ifdef MAP
     cout << "Appel au constructeur de <Trajet>" << endl;
 #endif
+
+    name = name_p;
 } //----- Fin de Trajet
 
 Trajet::~Trajet()

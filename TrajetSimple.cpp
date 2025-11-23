@@ -45,7 +45,7 @@ char *TrajetSimple::GetMoyen() const
 
 void TrajetSimple::AfficheTrajet() const
 {
-    cout << "de " << depart << " à " << arrivee << " en " << moyen << endl;
+    cout << name << " = de " << depart << " à " << arrivee << " en " << moyen << endl;
 }
 
 //-------------------------------------------- Constructeurs - destructeur

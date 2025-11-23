@@ -37,7 +37,7 @@ public:
 
     //-------------------------------------------- Constructeurs - destructeur
 
-    Trajet();
+    Trajet(char* name_p);
     // Mode d'emploi :
     //
     // Contrat :
@@ -55,6 +55,7 @@ protected:
     //----------------------------------------------------- Méthodes protégées
 
     //----------------------------------------------------- Attributs protégés
+    char* name;
 };
 
 //-------------------------------- Autres définitions dépendantes de <Xxx>

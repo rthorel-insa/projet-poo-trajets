@@ -15,29 +15,35 @@ int main()
     char dep[] = "Valence";
     char arr[] = "Cherbourg";
     char moy[] = "Velo";
+    char name[] = "TS1";
 
     char arr2[] = "Caen";
     char moy2[] = "Avion";
+    char name2[] = "TS2";
 
     char arr3[] = "Allez l'ASSE";
     char moy3[] = "Stassin";
+    char name3[] = "TS3";
 
-    TrajetSimple TS1(dep, arr, moy);
-    TrajetSimple TS2(arr, arr2, moy2);
-    TrajetSimple TS3(arr2, arr3, moy3);
+    TrajetSimple TS1(name, dep, arr, moy);
+    TrajetSimple TS2(name2, arr, arr2, moy2);
+    TrajetSimple TS3(name3, arr2, arr3, moy3);
 
     int nb = 3;
+    char name4[] = "TC1";
     TrajetSimple listeTS[3] = {TS1, TS2, TS3}; // On ne peut pas faire liste[nb] car on ne peut pas mettre de variable en paramètre
 
-    TrajetCompose TC1(listeTS, nb);
+    TrajetCompose TC1(name4, listeTS, nb);
 
     // Création de trajets simples
     char dep4[] = "Strasbourg";
     char arr4[] = "Belfort";
     char moy4[] = "Voiture";
+    char name5[] = "TS4";
+    char name6[] = "TS5";
 
-    TrajetSimple TS4(dep4, arr4, moy4);
-    TrajetSimple TS5(dep, arr2, moy2);
+    TrajetSimple TS4(name5, dep4, arr4, moy4);
+    TrajetSimple TS5(name6, dep, arr2, moy2);
 
     // Création du catalogue
     Catalogue Catalog; // sans () car sinon le compilo croit que c'est une fonction je crois
