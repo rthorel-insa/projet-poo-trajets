@@ -34,7 +34,7 @@ int main()
     TrajetSimple listeTS[3] = {TS1, TS2, TS3}; // On ne peut pas faire liste[nb] car on ne peut pas mettre de variable en paramètre
 
     TrajetCompose TC1(name4, listeTS, nb);
-
+    cout << "Passage Test" << endl;
     // Création de trajets simples
     char dep4[] = "Strasbourg";
     char arr4[] = "Belfort";

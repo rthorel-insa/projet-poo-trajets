@@ -34,13 +34,13 @@ public:
     // Contrat :
     //
 
-    char *GetDepart() const;
+    char *GetDepart() const override;
     // Mode d'emploi :
     //
     // Contrat :
     //
 
-    char *GetArrivee() const;
+    char **GetArrivees() override;
     // Mode d'emploi :
     //
     // Contrat :
@@ -57,6 +57,7 @@ public:
     //
     // Contrat :
     //
+
 
     //-------------------------------------------- Constructeurs - destructeur
     TrajetSimple(char *name_p, char *depart_p, char *arrivee_p, char *moyen_p) : Trajet(name_p), depart(depart_p), arrivee(arrivee_p), moyen(moyen_p)
@@ -81,6 +82,7 @@ protected:
     char *depart;
     char *arrivee;
     char *moyen;
+    char** ListeArrivees;
 };
 
 //-------------------------------- Autres définitions dépendantes de <TrajetSimple>

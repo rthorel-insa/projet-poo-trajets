@@ -35,6 +35,11 @@ public:
     // Que dans le .h car purement virtuelle
     // Contrat :
 
+    virtual char* GetDepart() const = 0;
+    // Mode d'emploi : renvoie si c'est un trajet simple ou composé
+
+    virtual char** GetArrivees() = 0;
+
     //-------------------------------------------- Constructeurs - destructeur
 
     Trajet(char* name_p);

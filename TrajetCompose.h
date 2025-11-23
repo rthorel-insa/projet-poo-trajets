@@ -40,6 +40,18 @@ public:
     // Contrat :
     //
 
+    char *GetDepart() const override;
+    // Mode d'emploi :
+    //
+    // Contrat :
+    //
+
+    char **GetArrivees() override;
+    // Mode d'emploi :
+    //
+    // Contrat :
+    //
+
     //-------------------------------------------- Constructeurs - destructeur
     TrajetCompose(char* name_p, TrajetSimple *listeTrajetsSimple_p, int nbSousTrajets_p);
     // Mode d'emploi :
@@ -61,6 +73,7 @@ protected:
     //----------------------------------------------------- Attributs protégés
     CelluleTrajetSimple *ensembleTrajetsSimples;
     int nbSousTrajets;
+    char** ListeArrivees;
 };
 
 //-------------------------------- Autres définitions dépendantes de <TrajetCompose>

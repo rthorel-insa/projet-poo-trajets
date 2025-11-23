@@ -13,6 +13,7 @@
 //-------------------------------------------------------- Include système
 using namespace std;
 #include <iostream>
+#include <cstring>
 
 //------------------------------------------------------ Include personnel
 #include "TrajetCompose.h"
@@ -33,7 +34,7 @@ void TrajetCompose::AfficheTrajet() const
     cout << name;
     while (courant != NULL)
     {
-        cout << " de " << (courant->trajet)->GetDepart() << " à " << (courant->trajet)->GetArrivee() << " en " << (courant->trajet)->GetMoyen();
+        cout << " de " << (courant->trajet)->GetDepart() << " à " << (courant->trajet)->GetArrivees()[0] << " en " << (courant->trajet)->GetMoyen();
         courant = courant->suivant;
         if (courant != NULL)
         {
@@ -44,6 +45,29 @@ void TrajetCompose::AfficheTrajet() const
 }
 //----- Fin de Méthode
 
+char* TrajetCompose::GetDepart() const
+{
+    if (ensembleTrajetsSimples != NULL)
+    {
+        CelluleTrajetSimple *courant = ensembleTrajetsSimples;
+        return (courant->trajet)->GetDepart();
+    }
+    return (char*)"Erreur : aucun départ disponible";
+}
+
+char **TrajetCompose::GetArrivees()
+{
+    CelluleTrajetSimple *courant = ensembleTrajetsSimples;
+    int count = 0;
+    while (courant != NULL)
+    {
+        ListeArrivees[count] = ((courant->trajet)->GetArrivees())[0];
+        count++;
+        courant = courant->suivant;
+    }
+    return ListeArrivees;
+}
+
 //-------------------------------------------- Constructeurs - destructeur
 TrajetCompose::TrajetCompose(char* name_p, TrajetSimple *listeTrajetsSimple_p, int nbSousTrajets_p) : Trajet(name_p)
 // Algorithme :
@@ -53,6 +77,7 @@ TrajetCompose::TrajetCompose(char* name_p, TrajetSimple *listeTrajetsSimple_p, i
     cout << "Appel au constructeur de <TrajetCompose>" << endl;
 #endif
     nbSousTrajets = nbSousTrajets_p;
+    ListeArrivees = new char*[nbSousTrajets];
     CelluleTrajetSimple *celluleActuelle = new CelluleTrajetSimple;
     celluleActuelle->trajet = &listeTrajetsSimple_p[0];
     celluleActuelle->suivant = NULL;
@@ -61,7 +86,7 @@ TrajetCompose::TrajetCompose(char* name_p, TrajetSimple *listeTrajetsSimple_p, i
     for (int i = 1; i < nbSousTrajets; i++)
     {
         // On vérifie que le trajet composé est cohérent
-        if (celluleActuelle->trajet->GetArrivee() == listeTrajetsSimple_p[i].GetDepart())
+        if (strcmp(celluleActuelle->trajet->GetArrivees()[0], listeTrajetsSimple_p[i].GetDepart()) == 0)
         {
             CelluleTrajetSimple *celluleSuivante = new CelluleTrajetSimple;
             celluleActuelle->suivant = celluleSuivante;
@@ -85,6 +110,8 @@ TrajetCompose::~TrajetCompose()
 #ifdef MAP
     cout << "Appel au destructeur de <TrajetCompose>" << endl;
 #endif
+
+    delete[] ListeArrivees;
     // Parcours et libération de la liste chaînée de CelluleTrajetSimple
     CelluleTrajetSimple *courant = ensembleTrajetsSimples;
     while (courant != NULL)

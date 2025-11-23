@@ -48,6 +48,11 @@ public:
     //
     // Contrat :
 
+    void RechercheSimple(char * depart, char * arrivee) const;
+    // Mode d'emploi :
+    //
+    // Contrat :
+
     //-------------------------------------------- Constructeurs - destructeur
 
     Catalogue();

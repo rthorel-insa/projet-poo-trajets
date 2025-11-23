@@ -33,9 +33,10 @@ char *TrajetSimple::GetDepart() const
     return depart;
 } //----- Fin de Méthode
 
-char *TrajetSimple::GetArrivee() const
+char **TrajetSimple::GetArrivees()
 {
-    return arrivee;
+    ListeArrivees[1] = {arrivee};
+    return ListeArrivees;
 } //----- Fin de Méthode
 
 char *TrajetSimple::GetMoyen() const
@@ -47,6 +48,7 @@ void TrajetSimple::AfficheTrajet() const
 {
     cout << name << " = de " << depart << " à " << arrivee << " en " << moyen << endl;
 }
+
 
 //-------------------------------------------- Constructeurs - destructeur
 // Constructeur inline dans le .h donc on doit pas le redéfinir dans le .cpp
