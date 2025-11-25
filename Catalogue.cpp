@@ -83,6 +83,7 @@ void Catalogue::RechercheSimple(char* depart, char* arrivee) const
                     cout << "(" << courant->trajet->GetName() << ")" << endl;
                     break;
                 }
+                i++;
             }
         }
         courant = courant->suivant;
