@@ -42,7 +42,7 @@ public:
 
     //-------------------------------------------- Constructeurs - destructeur
 
-    Trajet(char* name_p);
+    Trajet(char* name_p, int nbSousTrajets_p);
     // Mode d'emploi :
     //
     // Contrat :
@@ -61,6 +61,7 @@ protected:
 
     //----------------------------------------------------- Attributs protégés
     char* name;
+    int nbSousTrajets;
 };
 
 //-------------------------------- Autres définitions dépendantes de <Xxx>

@@ -29,7 +29,7 @@ using namespace std;
 //} //----- Fin de Méthode
 
 //-------------------------------------------- Constructeurs - destructeur
-Trajet::Trajet(char* name_p)
+Trajet::Trajet(char* name_p, int nbSousTrajets_p)
 // Algorithme :
 //
 {
@@ -38,6 +38,7 @@ Trajet::Trajet(char* name_p)
 #endif
 
     name = name_p;
+    nbSousTrajets = nbSousTrajets_p;
 } //----- Fin de Trajet
 
 Trajet::~Trajet()

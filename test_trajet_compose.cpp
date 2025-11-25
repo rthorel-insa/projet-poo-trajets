@@ -23,15 +23,15 @@ int main()
     char moy3[] = "Stassin";
     char name3[] = "TS3";
 
-    TrajetSimple TS1(name, dep,arr,moy);
-    TrajetSimple TS2(name2, arr, arr2, moy2);
-    TrajetSimple TS3(name3, arr2, arr3, moy3);
+    TrajetSimple TS1(name, 1, dep,arr,moy);
+    TrajetSimple TS2(name2, 1, arr, arr2, moy2);
+    TrajetSimple TS3(name3, 1, arr2, arr3, moy3);
 
     int nb = 3;
     char name4[] = "TC1";
     TrajetSimple listeTS[3] = {TS1, TS2, TS3}; // On ne peut pas faire liste[nb] car on ne peut pas mettre de variable en paramètre
 
-    TrajetCompose TC1(name4, listeTS, nb);
+    TrajetCompose TC1(name4, nb, listeTS);
 
     TC1.AfficheTrajet();
     char** ListeArrivees = TC1.GetArrivees();

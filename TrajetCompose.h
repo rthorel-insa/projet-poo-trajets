@@ -53,7 +53,7 @@ public:
     //
 
     //-------------------------------------------- Constructeurs - destructeur
-    TrajetCompose(char* name_p, TrajetSimple *listeTrajetsSimple_p, int nbSousTrajets_p);
+    TrajetCompose(char* name_p, int nbSousTrajets_p, TrajetSimple *listeTrajetsSimple_p);
     // Mode d'emploi :
     //
     // Contrat :
@@ -72,7 +72,6 @@ protected:
 
     //----------------------------------------------------- Attributs protégés
     CelluleTrajetSimple *ensembleTrajetsSimples;
-    int nbSousTrajets;
     char** ListeArrivees;
 };
 

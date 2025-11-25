@@ -68,11 +68,15 @@ void Catalogue::AfficherCatalogue() const
 void Catalogue::RechercheSimple(char* depart, char* arrivee) const
 {
     CelluleTrajet *courant = ensembleTrajets;
-    /*
     while (courant != NULL)
     {
-        
-    }*/
+        char * DepartTrajet = courant->trajet->GetDepart();
+        if (depart == DepartTrajet)
+        {
+            char** ArriveesTrajet = courant->trajet->GetArrivees();
+        }
+        courant = courant->suivant;
+    }
 }
 
 //-------------------------------------------- Constructeurs - destructeur

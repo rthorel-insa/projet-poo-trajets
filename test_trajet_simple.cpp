@@ -14,7 +14,7 @@ int main()
     char moy[] = "Velo";
     char name[] = "TS1";
 
-    TrajetSimple TS1(name, dep,arr,moy);
+    TrajetSimple TS1(name, 1, dep,arr,moy);
 
     cout << TS1.GetDepart() << endl;
     cout << *(TS1.GetArrivees()) << endl;

@@ -60,7 +60,7 @@ public:
 
 
     //-------------------------------------------- Constructeurs - destructeur
-    TrajetSimple(char *name_p, char *depart_p, char *arrivee_p, char *moyen_p) : Trajet(name_p), depart(depart_p), arrivee(arrivee_p), moyen(moyen_p)
+    TrajetSimple(char *name_p, int nbSousTrajets_p ,char *depart_p, char *arrivee_p, char *moyen_p) : Trajet(name_p, nbSousTrajets_p), depart(depart_p), arrivee(arrivee_p), moyen(moyen_p)
     // Mode d'emploi :
     //
     // Contrat :

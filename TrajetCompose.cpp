@@ -31,7 +31,7 @@ void TrajetCompose::AfficheTrajet() const
 //
 {
     CelluleTrajetSimple *courant = ensembleTrajetsSimples;
-    cout << name;
+    cout << name << " = ";
     while (courant != NULL)
     {
         cout << " de " << (courant->trajet)->GetDepart() << " à " << (courant->trajet)->GetArrivees()[0] << " en " << (courant->trajet)->GetMoyen();
@@ -69,14 +69,13 @@ char **TrajetCompose::GetArrivees()
 }
 
 //-------------------------------------------- Constructeurs - destructeur
-TrajetCompose::TrajetCompose(char* name_p, TrajetSimple *listeTrajetsSimple_p, int nbSousTrajets_p) : Trajet(name_p)
+TrajetCompose::TrajetCompose(char* name_p, int nbSousTrajets_p, TrajetSimple *listeTrajetsSimple_p) : Trajet(name_p, nbSousTrajets_p)
 // Algorithme :
 //
 {
 #ifdef MAP
     cout << "Appel au constructeur de <TrajetCompose>" << endl;
 #endif
-    nbSousTrajets = nbSousTrajets_p;
     ListeArrivees = new char*[nbSousTrajets];
     CelluleTrajetSimple *celluleActuelle = new CelluleTrajetSimple;
     celluleActuelle->trajet = &listeTrajetsSimple_p[0];
