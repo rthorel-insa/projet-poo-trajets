@@ -86,7 +86,7 @@ TrajetCompose::TrajetCompose(char* name_p, TrajetSimple *listeTrajetsSimple_p, i
     for (int i = 1; i < nbSousTrajets; i++)
     {
         // On vérifie que le trajet composé est cohérent
-        if (strcmp(celluleActuelle->trajet->GetArrivees()[0], listeTrajetsSimple_p[i].GetDepart()) == 0)
+        if (strcmp(*(celluleActuelle->trajet->GetArrivees()), listeTrajetsSimple_p[i].GetDepart()) == 0)
         {
             CelluleTrajetSimple *celluleSuivante = new CelluleTrajetSimple;
             celluleActuelle->suivant = celluleSuivante;

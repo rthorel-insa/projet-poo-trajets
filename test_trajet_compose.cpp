@@ -34,4 +34,10 @@ int main()
     TrajetCompose TC1(name4, listeTS, nb);
 
     TC1.AfficheTrajet();
+    char** ListeArrivees = TC1.GetArrivees();
+
+    for (int i = 0; i < nb; i++)
+    {
+        cout << *(ListeArrivees + i) << endl;
+    }
 }
