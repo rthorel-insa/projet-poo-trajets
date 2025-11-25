@@ -13,6 +13,7 @@
 //-------------------------------------------------------- Include système
 using namespace std;
 #include <iostream>
+#include <cstring>
 
 //------------------------------------------------------ Include personnel
 #include "Trajet.h"
@@ -74,6 +75,15 @@ void Catalogue::RechercheSimple(char* depart, char* arrivee) const
         if (depart == DepartTrajet)
         {
             char** ArriveesTrajet = courant->trajet->GetArrivees();
+            int i = 0;
+            while (i < courant->trajet->GetNbTrajets())
+            {
+                if (strcmp(*(i+ArriveesTrajet), arrivee) == 0) // *(i+ArriveesTrajet) = ArriveesTrajet[i]
+                {
+                    cout << "(" << courant->trajet->GetName() << ")" << endl;
+                    break;
+                }
+            }
         }
         courant = courant->suivant;
     }

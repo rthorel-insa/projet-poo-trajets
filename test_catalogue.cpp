@@ -55,4 +55,8 @@ int main()
 
     // Affichage du catalogue
     Catalog.AfficherCatalogue();
+
+    cout << endl;
+    cout << "Voici les trajets correspondant à votre recherche" << endl;
+    Catalog.RechercheSimple(dep, arr3);
 }

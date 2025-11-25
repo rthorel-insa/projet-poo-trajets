@@ -23,10 +23,19 @@ using namespace std;
 
 //----------------------------------------------------- Méthodes publiques
 // type Trajet::Méthode ( liste des paramètres )
+int Trajet::GetNbTrajets()
+{
+    return nbSousTrajets;
+}
 // Algorithme :
 //
 //{
 //} //----- Fin de Méthode
+
+char* Trajet::GetName()
+{
+    return name;
+}
 
 //-------------------------------------------- Constructeurs - destructeur
 Trajet::Trajet(char* name_p, int nbSousTrajets_p)

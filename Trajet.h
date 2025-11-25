@@ -40,6 +40,10 @@ public:
 
     virtual char** GetArrivees() = 0;
 
+    int GetNbTrajets();
+
+    char* GetName();
+
     //-------------------------------------------- Constructeurs - destructeur
 
     Trajet(char* name_p, int nbSousTrajets_p);
