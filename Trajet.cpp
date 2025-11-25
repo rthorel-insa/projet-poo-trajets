@@ -23,7 +23,7 @@ using namespace std;
 
 //----------------------------------------------------- Méthodes publiques
 // type Trajet::Méthode ( liste des paramètres )
-int Trajet::GetNbTrajets()
+int Trajet::GetNbTrajets() const
 {
     return nbSousTrajets;
 }
@@ -32,7 +32,7 @@ int Trajet::GetNbTrajets()
 //{
 //} //----- Fin de Méthode
 
-char* Trajet::GetName()
+char* Trajet::GetName() const
 {
     return name;
 }

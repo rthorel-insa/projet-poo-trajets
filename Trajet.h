@@ -40,9 +40,9 @@ public:
 
     virtual char** GetArrivees() = 0;
 
-    int GetNbTrajets();
+    int GetNbTrajets() const;
 
-    char* GetName();
+    char* GetName() const;
 
     //-------------------------------------------- Constructeurs - destructeur
 
