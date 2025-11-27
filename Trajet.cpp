@@ -29,18 +29,6 @@ using namespace std;
 //} //----- Fin de Méthode
 
 //-------------------------------------------- Constructeurs - destructeur
-Trajet::Trajet(char* name_p, int nbSousTrajets_p)
-// Algorithme :
-//
-{
-#ifdef MAP
-    cout << "Appel au constructeur de <Trajet>" << endl;
-#endif
-
-    name = name_p;
-    NbSousTrajets = nbSousTrajets_p;
-} //----- Fin de Trajet
-
 Trajet::~Trajet()
 // Algorithme :
 //
