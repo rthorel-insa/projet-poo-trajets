@@ -59,7 +59,7 @@ public:
     // Contrat :
     //
 
-    ~TrajetCompose() override;
+    ~TrajetCompose();
     // Mode d'emploi :
     //
     // Contrat :

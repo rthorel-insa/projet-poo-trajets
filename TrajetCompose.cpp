@@ -76,13 +76,13 @@ TrajetCompose::TrajetCompose(char* name_p, int nbSousTrajets_p, TrajetSimple *li
 #ifdef MAP
     cout << "Appel au constructeur de <TrajetCompose>" << endl;
 #endif
-    ListeArrivees = new char*[nbSousTrajets];
+    ListeArrivees = new char*[NbSousTrajets];
     CelluleTrajetSimple *celluleActuelle = new CelluleTrajetSimple;
     celluleActuelle->trajet = &listeTrajetsSimple_p[0];
     celluleActuelle->suivant = NULL;
     ensembleTrajetsSimples = celluleActuelle;
 
-    for (int i = 1; i < nbSousTrajets; i++)
+    for (int i = 1; i < NbSousTrajets; i++)
     {
         // On vérifie que le trajet composé est cohérent
         if (strcmp(*(celluleActuelle->trajet->GetArrivees()), listeTrajetsSimple_p[i].GetDepart()) == 0)

@@ -67,7 +67,7 @@ public:
     //
     {}
 
-    ~TrajetSimple() override;
+    ~TrajetSimple();
     // Mode d'emploi :
     //
     // Contrat :

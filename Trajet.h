@@ -35,18 +35,19 @@ public:
     // Que dans le .h car purement virtuelle
     // Contrat :
 
-    virtual char* GetDepart() const = 0;
+    virtual char *GetDepart() const = 0;
     // Mode d'emploi : renvoie si c'est un trajet simple ou composé
 
-    virtual char** GetArrivees() = 0;
+    virtual char **GetArrivees() = 0;
 
-    int GetNbTrajets() const;
+    int GetNbTrajets() const { return NbSousTrajets; }
 
-    char* GetName() const;
+    char *GetName() const { return name; }
 
     //-------------------------------------------- Constructeurs - destructeur
 
-    Trajet(char* name_p, int nbSousTrajets_p);
+    Trajet(char *name_p, int nbSousTrajets_p) : name(name_p), NbSousTrajets (nbSousTrajets_p)
+    {}
     // Mode d'emploi :
     //
     // Contrat :
@@ -64,8 +65,8 @@ protected:
     //----------------------------------------------------- Méthodes protégées
 
     //----------------------------------------------------- Attributs protégés
-    char* name;
-    int nbSousTrajets;
+    char *name;
+    int NbSousTrajets;
 };
 
 //-------------------------------- Autres définitions dépendantes de <Xxx>
