@@ -60,6 +60,9 @@ TrajetSimple::~TrajetSimple()
 #ifdef MAP
     cout << "Appel au destructeur de <TrajetSimple>" << endl;
 #endif
+    delete[] depart;
+    delete[] arrivee;
+    delete[] moyen;
 } //----- Fin de ~TrajetSimple
 
 //------------------------------------------------------------------ PRIVE

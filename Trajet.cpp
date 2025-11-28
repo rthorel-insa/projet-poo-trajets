@@ -36,6 +36,8 @@ Trajet::~Trajet()
 #ifdef MAP
     cout << "Appel au destructeur de <Trajet>" << endl;
 #endif
+
+    delete [] name;
 } //----- Fin de ~Trajet
 
 //------------------------------------------------------------------ PRIVE

@@ -60,12 +60,19 @@ public:
 
 
     //-------------------------------------------- Constructeurs - destructeur
-    TrajetSimple(char *name_p, int nbSousTrajets_p ,char *depart_p, char *arrivee_p, char *moyen_p) : Trajet(name_p, nbSousTrajets_p), depart(depart_p), arrivee(arrivee_p), moyen(moyen_p)
+    TrajetSimple(char *name_p, int nbSousTrajets_p ,char *depart_p, char *arrivee_p, char *moyen_p) : Trajet(name_p, nbSousTrajets_p)
     // Mode d'emploi :
     //
     // Contrat :
     //
-    {}
+    {
+        depart = new char[99];
+        strcpy(depart, depart_p);
+        arrivee = new char[99];
+        strcpy(arrivee, arrivee_p);
+        moyen = new char[99];
+        strcpy(moyen, moyen_p);
+    }
 
     ~TrajetSimple();
     // Mode d'emploi :

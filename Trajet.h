@@ -9,6 +9,7 @@
 //---------- Interface de la classe <Xxx> (fichier Xxx.h) ----------------
 #if !defined(Trajet_h)
 #define Trajet_h
+#include <cstring>
 
 //--------------------------------------------------- Interfaces utilisées
 
@@ -46,8 +47,11 @@ public:
 
     //-------------------------------------------- Constructeurs - destructeur
 
-    Trajet(char *name_p, int nbSousTrajets_p) : name(name_p), NbSousTrajets (nbSousTrajets_p)
-    {}
+    Trajet(char *name_p, int nbSousTrajets_p) : NbSousTrajets (nbSousTrajets_p)
+    {
+        name = new char[99];
+        strcpy(name, name_p);
+    }
     // Mode d'emploi :
     //
     // Contrat :
