@@ -53,6 +53,9 @@ public:
     //
     // Contrat :
 
+    void RechercheComplexe(char * depart, char * arrivee, int garde_fou = 3) const;
+    // Le garde fou correspond au nombre de trajets maximums que peut composer le résultat de la recherche complexe
+
     //-------------------------------------------- Constructeurs - destructeur
 
     Catalogue();
@@ -71,6 +74,8 @@ public:
 
 protected:
     //----------------------------------------------------- Méthodes protégées
+    int RechercheRecursive(char* depart, char* arrivee, int garde_fou) const;
+    // Est inclus dans la recherche complexe
 
     //----------------------------------------------------- Attributs protégés
     CelluleTrajet *ensembleTrajets;

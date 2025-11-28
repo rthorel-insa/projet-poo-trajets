@@ -12,16 +12,16 @@ int main()
 #endif
 
     // Création du premier trajet complexe
-    char dep[] = "Valence";
-    char arr[] = "Cherbourg";
+    char dep[] = "A";
+    char arr[] = "B";
     char moy[] = "Velo";
     char name[] = "TS1";
 
-    char arr2[] = "Caen";
+    char arr2[] = "C";
     char moy2[] = "Avion";
     char name2[] = "TS2";
 
-    char arr3[] = "Allez l'ASSE";
+    char arr3[] = "D";
     char moy3[] = "Stassin";
     char name3[] = "TS3";
 
@@ -36,14 +36,16 @@ int main()
     TrajetCompose TC1(name4, nb, listeTS);
 
     // Création de trajets simples
-    char dep4[] = "Strasbourg";
-    char arr4[] = "Belfort";
+    char dep4[] = "E";
+    char arr4[] = "F";
+    char arr5[] = "G";
+    char arr6[] = "I";
     char moy4[] = "Voiture";
     char name5[] = "TS4";
     char name6[] = "TS5";
 
-    TrajetSimple TS4(name5, 1, dep4, arr4, moy4);
-    TrajetSimple TS5(name6, 1, dep, arr2, moy2);
+    TrajetSimple TS4(name5, 1, arr3, dep4, moy4);
+    TrajetSimple TS5(name6, 1, arr5, arr6, moy2);
 
     // Création du catalogue
     Catalogue Catalog; // sans () car sinon le compilo croit que c'est une fonction je crois
@@ -57,6 +59,9 @@ int main()
     Catalog.AfficherCatalogue();
 
     cout << endl;
-    cout << "Voici les trajets correspondant à votre recherche" << endl;
+    cout << "Voici les trajets correspondant à votre recherche simple" << endl;
     Catalog.RechercheSimple(dep, arr3);
+
+    cout << "Voici les trajets correspondant à votre recherche complexe de " << dep << " à " << dep4 << endl;
+    Catalog.RechercheComplexe(dep, dep4);
 }

@@ -90,6 +90,44 @@ void Catalogue::RechercheSimple(char* depart, char* arrivee) const
     }
 }
 
+void Catalogue::RechercheComplexe(char* depart, char* arrivee, int garde_fou) const
+{
+    CelluleTrajet* courant = ensembleTrajets;
+    while (courant != NULL)
+    {
+        char* DepartTrajet = courant->trajet->GetDepart();
+        if (strcmp(DepartTrajet, depart) == 0)
+        {
+            char** ListeArrivees = courant->trajet->GetArrivees();
+            int NbSousTrajets = courant->trajet->GetNbTrajets();
+
+            // On regarde si l'arrivée n'est pas dans le même trajet
+            for (int i = 0; i < NbSousTrajets; i++)
+            {
+                if (strcmp(*(ListeArrivees + i),arrivee) == 0)
+                {
+                    cout << courant->trajet->GetName() << endl;
+                }
+            }
+
+            char* NvArrivee = ListeArrivees[NbSousTrajets - 1];
+
+            // Si l'arrivée du trajet étudié n'est pas l'arrivée du trajet recherché
+            if (strcmp(NvArrivee, arrivee) != 0)
+            {
+                int nb = RechercheRecursive(NvArrivee, arrivee, garde_fou - 1);
+                /*
+                if (nb == 1)
+                {
+                    cout << courant->trajet->GetName() << endl;
+                }
+                    */
+            }
+        }
+        courant = courant->suivant;
+    }
+}
+
 //-------------------------------------------- Constructeurs - destructeur
 Catalogue::Catalogue()
 // Algorithme :
@@ -122,3 +160,44 @@ Catalogue::~Catalogue()
 //------------------------------------------------------------------ PRIVE
 
 //----------------------------------------------------- Méthodes protégées
+int Catalogue::RechercheRecursive(char* depart, char* arrivee, int garde_fou) const
+{
+    if (strcmp(depart,arrivee) == 0)
+    {
+        return 1;
+    }
+    else if (garde_fou == 0)
+    {
+        return 0;
+    }
+    else
+    {
+        CelluleTrajet * courant_rec = ensembleTrajets;
+        while (courant_rec != NULL)
+        {
+            char** ListeArrivees_rec = courant_rec->trajet->GetArrivees();
+            int NbSousTrajets_rec = courant_rec->trajet->GetNbTrajets();
+
+            // On parcourt le trajet afin de voir si l'arrivée recherchée est dans le trajet
+            for (int i = 0; i < NbSousTrajets_rec; i++)
+            {
+                if (strcmp(*(ListeArrivees_rec + i),arrivee) == 0)
+                {
+                    cout << courant_rec->trajet->GetName() << endl;
+                    return 1;
+                }
+            }
+
+            char* NvArrivee = ListeArrivees_rec[NbSousTrajets_rec - 1];
+
+            int nb = RechercheRecursive(NvArrivee, arrivee, garde_fou - 1);
+            if (nb == 1)
+            {
+                cout << courant_rec->trajet->GetName() << endl;
+                return 1;
+            }
+            courant_rec = courant_rec->suivant;
+        }
+        return 0;
+    }
+}
