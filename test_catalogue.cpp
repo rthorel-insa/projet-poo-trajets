@@ -65,6 +65,6 @@ int main()
     cout << "Voici les trajets correspondant à votre recherche simple" << endl;
     Catalog.RechercheSimple(E, G);
 
-    cout << "Voici les trajets correspondant à votre recherche complexe de " << D << " à " << G << endl;
-    Catalog.RechercheComplexe(D, G);
+    cout << "Voici les trajets correspondant à votre recherche complexe de " << D << " à " << I << endl;
+    Catalog.RechercheComplexe(D, I);
 }

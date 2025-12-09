@@ -186,17 +186,17 @@ int Catalogue::RechercheRecursive(char* depart, char* arrivee, int garde_fou) co
                 {
                     if (strcmp(*(ListeArrivees_rec + i),arrivee) == 0)
                     {
-                        cout << courant_rec->trajet->GetName() << endl;
+                        cout << courant_rec->trajet->GetName() << "<-";
                         return 1;
                     }
                 }
 
+                // Si on trouve pas nouvelle étape
                 char* NvArrivee = ListeArrivees_rec[NbSousTrajets_rec - 1];
-
                 int nb = RechercheRecursive(NvArrivee, arrivee, garde_fou - 1);
                 if (nb == 1)
                 {
-                    cout << courant_rec->trajet->GetName() << endl;
+                    cout << courant_rec->trajet->GetName() << "<-";
                     return 1;
                 }
             }
