@@ -57,6 +57,11 @@ public:
     // Contrat :
     //
 
+    // Constructeur par défaut permet de créer une liste d'objets
+    Trajet() 
+        : name(nullptr), NbSousTrajets(0)
+    {}
+
     virtual ~Trajet();
     // Mode d'emploi :
     //

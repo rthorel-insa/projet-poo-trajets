@@ -74,6 +74,10 @@ public:
         strcpy(moyen, moyen_p);
     }
 
+    TrajetSimple() 
+        : depart(nullptr), arrivee(nullptr), moyen(nullptr)
+    {}
+
     ~TrajetSimple();
     // Mode d'emploi :
     //

@@ -70,33 +70,48 @@ char **TrajetCompose::GetArrivees()
 
 //-------------------------------------------- Constructeurs - destructeur
 TrajetCompose::TrajetCompose(char* name_p, int nbSousTrajets_p, TrajetSimple *listeTrajetsSimple_p) : Trajet(name_p, nbSousTrajets_p)
-// Algorithme :
-//
+/* Algorithme:
+    - Allocation de mémoire pour ListeArrivees
+    - Creation de notre liste chainée de trajet simple
+        - Pour cela nous prenons la liste mise en paramètres et nous copions chaque objet dans notre nouvelle liste
+*/
 {
 #ifdef MAP
     cout << "Appel au constructeur de <TrajetCompose>" << endl;
 #endif
+    // Allocations mémoire
     ListeArrivees = new char*[NbSousTrajets];
     CelluleTrajetSimple *celluleActuelle = new CelluleTrajetSimple;
-    celluleActuelle->trajet = &listeTrajetsSimple_p[0];
+
+
+    // renommage de la liste en parametres pour qu'il soit plus court
+    TrajetSimple* l_TS_p = listeTrajetsSimple_p;
+
+    // Copie du premier élément
+    TrajetSimple *TrajetCopy = new TrajetSimple(l_TS_p->GetName(), 1, l_TS_p->GetDepart(), *l_TS_p->GetArrivees(), l_TS_p->GetMoyen());
+
+    // Mise en place de la liste chainée
+    celluleActuelle->trajet = TrajetCopy;
     celluleActuelle->suivant = NULL;
     ensembleTrajetsSimples = celluleActuelle;
 
     for (int i = 1; i < NbSousTrajets; i++)
     {
         // On vérifie que le trajet composé est cohérent
-        if (strcmp(*(celluleActuelle->trajet->GetArrivees()), listeTrajetsSimple_p[i].GetDepart()) == 0)
+        if (strcmp(*(celluleActuelle->trajet->GetArrivees()), l_TS_p[i].GetDepart()) == 0)
         {
+            // Création d'une nouvelle cellule
             CelluleTrajetSimple *celluleSuivante = new CelluleTrajetSimple;
             celluleActuelle->suivant = celluleSuivante;
 
             // Copie des valeurs du tableau récupéré 
-            TrajetSimple* Ptemp;
-            TrajetSimple TrajetTemp(&listeTrajetsSimple_p[i]->GetName(), 1, &listeTrajetsSimple_p[i]->GetDepart(), *(&listeTrajetsSimple_p[i]->GetArrivees()), &listeTrajetsSimple_p[i]->GetMoyen());
-            Ptemp = &TrajetTemp;
+            TrajetSimple *TrajetCopy = new TrajetSimple(l_TS_p[i].GetName(), 1, l_TS_p[i].GetDepart(), *l_TS_p[i].GetArrivees(), l_TS_p->GetMoyen());
 
-            celluleSuivante->trajet = Ptemp;
+            // Mise en place de la copie dans la cecllule
+            celluleSuivante->trajet = TrajetCopy;
             celluleSuivante->suivant = NULL;
+
+            // Suite du parcours
             celluleActuelle = celluleSuivante;
         }
         else
@@ -108,7 +123,7 @@ TrajetCompose::TrajetCompose(char* name_p, int nbSousTrajets_p, TrajetSimple *li
 
 } //----- Fin de TrajetCompose
 
-TrajetCompose::~TrajetCompose()                 // Potentiellement rajouter destruction des objets TrajetTemp ?
+TrajetCompose::~TrajetCompose()                 
 // Algorithme :
 //
 {
@@ -122,8 +137,8 @@ TrajetCompose::~TrajetCompose()                 // Potentiellement rajouter dest
     while (courant != NULL)
     {
         CelluleTrajetSimple *suivant = courant->suivant;
-        // Si TrajetCompose est propriétaire des TrajetSimple, décommenter la ligne suivante :
-        // delete courant->trajet;
+
+        delete courant->trajet;
         delete courant;
         courant = suivant;
     }

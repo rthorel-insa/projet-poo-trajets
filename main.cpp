@@ -67,7 +67,7 @@ int main()
             int nbTrajets;
             cout << "Quelle est la longueur du trajet" << endl;
             cin >> nbTrajets;
-            TrajetSimple* pointeurTS = new TrajetSimple[nbTrajets];
+            TrajetSimple* pointeurTS = new TrajetSimple[nbTrajets]; // pointeurTS remplie d'objets vides
 
             char* tab_depart = new char[99];
             char* tab_arrivee = new char[99];
@@ -85,18 +85,18 @@ int main()
                 cout << "Quel est le nom du trajet N° " << i << endl;
                 cin >> tab_nom;
 
-                TrajetSimple TS(tab_nom, nbTrajets, tab_depart, tab_arrivee, tab_moyen); // Faire un strcpy dans le constructeur
-                *(pointeurTS + i) = TS;
+                TrajetSimple* TS = new TrajetSimple(tab_nom, nbTrajets, tab_depart, tab_arrivee, tab_moyen); 
+                pointeurTS[i] = *TS;
             }
             if (nbTrajets == 1)
             {
-                Catalog.AjouterTrajet(pointeurTS); // Erreur de segmentation
+                Catalog.AjouterTrajet(pointeurTS); 
             }
             else
             {
                 char* tab_nom_TC = new char[99];
                 cin >> tab_nom_TC;
-                TrajetCompose TC(tab_nom_TC, nbTrajets, pointeurTS); // strcpy aussi
+                TrajetCompose TC(tab_nom_TC, nbTrajets, pointeurTS); 
                 Catalog.AjouterTrajet(&TC);
                 delete[] tab_nom_TC;
             }
@@ -117,7 +117,6 @@ int main()
             cin >> tab_arr;
 
             Catalog.RechercheSimple(tab_dep, tab_arr);
-
             delete[] tab_dep;
             delete[] tab_arr;
             break;
