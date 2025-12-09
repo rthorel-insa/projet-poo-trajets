@@ -89,7 +89,13 @@ TrajetCompose::TrajetCompose(char* name_p, int nbSousTrajets_p, TrajetSimple *li
         {
             CelluleTrajetSimple *celluleSuivante = new CelluleTrajetSimple;
             celluleActuelle->suivant = celluleSuivante;
-            celluleSuivante->trajet = &listeTrajetsSimple_p[i];
+
+            // Copie des valeurs du tableau récupéré 
+            TrajetSimple* Ptemp;
+            TrajetSimple TrajetTemp(&listeTrajetsSimple_p[i]->GetName(), 1, &listeTrajetsSimple_p[i]->GetDepart(), *(&listeTrajetsSimple_p[i]->GetArrivees()), &listeTrajetsSimple_p[i]->GetMoyen());
+            Ptemp = &TrajetTemp;
+
+            celluleSuivante->trajet = Ptemp;
             celluleSuivante->suivant = NULL;
             celluleActuelle = celluleSuivante;
         }
@@ -102,7 +108,7 @@ TrajetCompose::TrajetCompose(char* name_p, int nbSousTrajets_p, TrajetSimple *li
 
 } //----- Fin de TrajetCompose
 
-TrajetCompose::~TrajetCompose()
+TrajetCompose::~TrajetCompose()                 // Potentiellement rajouter destruction des objets TrajetTemp ?
 // Algorithme :
 //
 {

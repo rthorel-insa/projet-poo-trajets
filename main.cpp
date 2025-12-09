@@ -58,6 +58,7 @@ int main()
         }
         case 1:
         {
+            cout << "Voici le catalogue : " << endl;
             Catalog.AfficherCatalogue();
             break;
         }
@@ -66,7 +67,7 @@ int main()
             int nbTrajets;
             cout << "Quelle est la longueur du trajet" << endl;
             cin >> nbTrajets;
-            TrajetSimple* pointeurTS;
+            TrajetSimple* pointeurTS = new TrajetSimple[nbTrajets];
 
             char* tab_depart = new char[99];
             char* tab_arrivee = new char[99];
