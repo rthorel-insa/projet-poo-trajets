@@ -48,7 +48,7 @@ int main()
     cout << "4. Recherche avec escales" << endl;
 
     int choix;
-    scanf("%d", &choix);
+    cin >> choix;
     switch(choix)
     {
         case 0:
@@ -65,7 +65,7 @@ int main()
         {
             int nbTrajets;
             cout << "Quelle est la longueur du trajet" << endl;
-            scanf("%d", &nbTrajets);
+            cin >> nbTrajets;
             TrajetSimple* pointeurTS;
 
             char* tab_depart = new char[99];
@@ -76,13 +76,13 @@ int main()
             for (int i = 0; i < nbTrajets; i++)
             {
                 cout << "Quel est le départ du trajet N° " << i << endl;
-                scanf("%s", &tab_depart);
+                cin >> tab_depart;
                 cout << "Quelle est l'arrivée du trajet N° " << i << endl;
-                scanf("%s", &tab_arrivee);
+                cin >> tab_arrivee;
                 cout << "Quel est le moyen du trajet N° " << i << endl;
-                scanf("%s", &tab_moyen);
+                cin >> tab_moyen;
                 cout << "Quel est le nom du trajet N° " << i << endl;
-                scanf("%s", &tab_nom);
+                cin >> tab_nom;
 
                 TrajetSimple TS(tab_nom, nbTrajets, tab_depart, tab_arrivee, tab_moyen); // Faire un strcpy dans le constructeur
                 *(pointeurTS + i) = TS;
@@ -94,7 +94,7 @@ int main()
             else
             {
                 char* tab_nom_TC = new char[99];
-                scanf("%s", &tab_nom_TC);
+                cin >> tab_nom_TC;
                 TrajetCompose TC(tab_nom_TC, nbTrajets, pointeurTS); // strcpy aussi
                 Catalog.AjouterTrajet(&TC);
                 delete[] tab_nom_TC;
@@ -109,11 +109,11 @@ int main()
         {
             char* tab_dep = new char[99];
             cout << "Quel est le départ du trajet recherché" << endl;
-            scanf("%s", &tab_dep);
+            cin >> tab_dep;
 
             char* tab_arr = new char[99];
             cout << "Quelle est l'arrivée du trajet recherché" << endl;
-            scanf("%s", &tab_arr);
+            cin >> tab_arr;
 
             Catalog.RechercheSimple(tab_dep, tab_arr);
 
@@ -125,11 +125,11 @@ int main()
         {
             char* tab_dep = new char[99];
             cout << "Quel est le départ du trajet recherché" << endl;
-            scanf("%s", &tab_dep);
+            cin >> tab_dep;
 
             char* tab_arr = new char[99];
             cout << "Quelle est l'arrivée du trajet recherché" << endl;
-            scanf("%s", &tab_arr);
+            cin >> tab_arr;
 
             Catalog.RechercheComplexe(tab_dep, tab_arr);
             delete[] tab_dep;
