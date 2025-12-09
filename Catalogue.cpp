@@ -72,7 +72,7 @@ void Catalogue::RechercheSimple(char* depart, char* arrivee) const
     while (courant != NULL)
     {
         char * DepartTrajet = courant->trajet->GetDepart();
-        if (depart == DepartTrajet)
+        if (strcmp(depart, DepartTrajet) == 0)
         {
             char** ArriveesTrajet = courant->trajet->GetArrivees();
             int i = 0;
