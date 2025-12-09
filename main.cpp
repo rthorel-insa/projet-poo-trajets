@@ -39,106 +39,108 @@ int main()
     Catalog.AjouterTrajet(&TC2);
 
     //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-    cout << "Bienvenue dans le catalogue, choisissez une option" << endl;
-    cout << "0. Quitter" << endl;
-    cout << "1. Voir le catalogue" << endl;
-    cout << "2. Ajouter un trajet au catalogue" << endl;
-    cout << "3. Recherche de trajet direct" << endl;
-    cout << "4. Recherche avec escales" << endl;
-
-    int choix;
-    cin >> choix;
-    switch(choix)
+    for(;;)
     {
-        case 0:
-        {
-            cout << "au revoir" << endl;
-            return 0;
-        }
-        case 1:
-        {
-            cout << "Voici le catalogue : " << endl;
-            Catalog.AfficherCatalogue();
-            break;
-        }
-        case 2:
-        {
-            int nbTrajets;
-            cout << "Quelle est la longueur du trajet" << endl;
-            cin >> nbTrajets;
-            TrajetSimple* pointeurTS = new TrajetSimple[nbTrajets]; // pointeurTS remplie d'objets vides
+        cout << "Bienvenue dans le catalogue, choisissez une option" << endl;
+        cout << "0. Quitter" << endl;
+        cout << "1. Voir le catalogue" << endl;
+        cout << "2. Ajouter un trajet au catalogue" << endl;
+        cout << "3. Recherche de trajet direct" << endl;
+        cout << "4. Recherche avec escales" << endl;
 
-            char* tab_depart = new char[99];
-            char* tab_arrivee = new char[99];
-            char* tab_moyen = new char[99];
-            char* tab_nom = new char[99];
-
-            for (int i = 0; i < nbTrajets; i++)
+        int choix;
+        cin >> choix;
+        switch(choix)
+        {
+            case 0:
             {
-                cout << "Quel est le départ du trajet N° " << i << endl;
-                cin >> tab_depart;
-                cout << "Quelle est l'arrivée du trajet N° " << i << endl;
-                cin >> tab_arrivee;
-                cout << "Quel est le moyen du trajet N° " << i << endl;
-                cin >> tab_moyen;
-                cout << "Quel est le nom du trajet N° " << i << endl;
-                cin >> tab_nom;
-
-                TrajetSimple* TS = new TrajetSimple(tab_nom, nbTrajets, tab_depart, tab_arrivee, tab_moyen); 
-                pointeurTS[i] = *TS;
+                cout << "au revoir" << endl;
+                return 0;
             }
-            if (nbTrajets == 1)
+            case 1:
             {
-                Catalog.AjouterTrajet(pointeurTS); 
+                cout << "Voici le catalogue : " << endl;
+                Catalog.AfficherCatalogue();
+                cout << endl;
+                break;
             }
-            else
+            case 2:
             {
-                char* tab_nom_TC = new char[99];
-                cin >> tab_nom_TC;
-                TrajetCompose TC(tab_nom_TC, nbTrajets, pointeurTS); 
-                Catalog.AjouterTrajet(&TC);
-                delete[] tab_nom_TC;
+                int nbTrajets;
+                cout << "Quelle est la longueur du trajet" << endl;
+                cin >> nbTrajets;
+                TrajetSimple* pointeurTS = new TrajetSimple[nbTrajets]; // pointeurTS remplie d'objets vides
+
+                char* tab_depart = new char[99];
+                char* tab_arrivee = new char[99];
+                char* tab_moyen = new char[99];
+                char* tab_nom = new char[99];
+
+                for (int i = 0; i < nbTrajets; i++)
+                {
+                    cout << "Quel est le départ du trajet N° " << i << endl;
+                    cin >> tab_depart;
+                    cout << "Quelle est l'arrivée du trajet N° " << i << endl;
+                    cin >> tab_arrivee;
+                    cout << "Quel est le moyen du trajet N° " << i << endl;
+                    cin >> tab_moyen;
+                    cout << "Quel est le nom du trajet N° " << i << endl;
+                    cin >> tab_nom;
+
+                    TrajetSimple* TS = new TrajetSimple(tab_nom, nbTrajets, tab_depart, tab_arrivee, tab_moyen); 
+                    pointeurTS[i] = *TS;
+                }
+                if (nbTrajets == 1)
+                {
+                    Catalog.AjouterTrajet(pointeurTS); 
+                }
+                else
+                {
+                    char* tab_nom_TC = new char[99];
+                    cin >> tab_nom_TC;
+                    TrajetCompose TC(tab_nom_TC, nbTrajets, pointeurTS); 
+                    Catalog.AjouterTrajet(&TC);
+                    delete[] tab_nom_TC;
+                }
+                delete[] tab_depart;
+                delete[] tab_arrivee;
+                delete[] tab_moyen;
+                delete[] tab_nom;
+                break;
             }
-            delete[] tab_depart;
-            delete[] tab_arrivee;
-            delete[] tab_moyen;
-            delete[] tab_nom;
-            break;
+            case 3:
+            {
+                char* tab_dep = new char[99];
+                cout << "Quel est le départ du trajet recherché" << endl;
+                cin >> tab_dep;
+
+                char* tab_arr = new char[99];
+                cout << "Quelle est l'arrivée du trajet recherché" << endl;
+                cin >> tab_arr;
+
+                Catalog.RechercheSimple(tab_dep, tab_arr);
+                delete[] tab_dep;
+                delete[] tab_arr;
+                break;
+            }
+            case 4:
+            {
+                char* tab_dep = new char[99];
+                cout << "Quel est le départ du trajet recherché" << endl;
+                cin >> tab_dep;
+
+                char* tab_arr = new char[99];
+                cout << "Quelle est l'arrivée du trajet recherché" << endl;
+                cin >> tab_arr;
+
+                Catalog.RechercheComplexe(tab_dep, tab_arr);
+                delete[] tab_dep;
+                delete[] tab_arr;
+                break;
+            }
+            default:
+                cout << "Réessayer" << endl;
         }
-        case 3:
-        {
-            char* tab_dep = new char[99];
-            cout << "Quel est le départ du trajet recherché" << endl;
-            cin >> tab_dep;
-
-            char* tab_arr = new char[99];
-            cout << "Quelle est l'arrivée du trajet recherché" << endl;
-            cin >> tab_arr;
-
-            Catalog.RechercheSimple(tab_dep, tab_arr);
-            delete[] tab_dep;
-            delete[] tab_arr;
-            break;
-        }
-        case 4:
-        {
-            char* tab_dep = new char[99];
-            cout << "Quel est le départ du trajet recherché" << endl;
-            cin >> tab_dep;
-
-            char* tab_arr = new char[99];
-            cout << "Quelle est l'arrivée du trajet recherché" << endl;
-            cin >> tab_arr;
-
-            Catalog.RechercheComplexe(tab_dep, tab_arr);
-            delete[] tab_dep;
-            delete[] tab_arr;
-            break;
-        }
-        default:
-            cout << "Réessayer" << endl;
     }
-
     return 0;
 }

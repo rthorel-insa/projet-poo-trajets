@@ -12,22 +12,22 @@ int main()
 #endif
 
     // Création du premier trajet complexe
-    char dep[] = "A";
-    char arr[] = "B";
+    char A[] = "A";
+    char B[] = "B";
     char moy[] = "Velo";
     char name[] = "TS1";
 
-    char arr2[] = "C";
+    char C[] = "C";
     char moy2[] = "Avion";
     char name2[] = "TS2";
 
-    char arr3[] = "D";
+    char D[] = "D";
     char moy3[] = "Stassin";
     char name3[] = "TS3";
 
-    TrajetSimple TS1(name, 1, dep, arr, moy);
-    TrajetSimple TS2(name2, 1, arr, arr2, moy2);
-    TrajetSimple TS3(name3, 1, arr2, arr3, moy3);
+    TrajetSimple TS1(name, 1, A, B, moy);
+    TrajetSimple TS2(name2, 1, B, C, moy2);
+    TrajetSimple TS3(name3, 1, C, D, moy3);
 
     int nb = 3;
     char name4[] = "TC1";
@@ -36,16 +36,18 @@ int main()
     TrajetCompose TC1(name4, nb, listeTS);
 
     // Création de trajets simples
-    char dep4[] = "E";
-    char arr4[] = "F";
-    char arr5[] = "G";
-    char arr6[] = "I";
+    char E[] = "E";
+    char F[] = "F";
+    char G[] = "G";
+    char I[] = "I";
     char moy4[] = "Voiture";
     char name5[] = "TS4";
     char name6[] = "TS5";
+    char name7[] = "TS6";
 
-    TrajetSimple TS4(name5, 1, arr3, dep4, moy4);
-    TrajetSimple TS5(name6, 1, arr5, arr6, moy2);
+    TrajetSimple TS4(name5, 1, D, E, moy4);
+    TrajetSimple TS5(name6, 1, G, I, moy2);
+    TrajetSimple TS6(name7, 1, E, G, moy4);
 
     // Création du catalogue
     Catalogue Catalog; // sans () car sinon le compilo croit que c'est une fonction je crois
@@ -54,14 +56,15 @@ int main()
     Catalog.AjouterTrajet(&TC1);
     Catalog.AjouterTrajet(&TS4);
     Catalog.AjouterTrajet(&TS5);
+    Catalog.AjouterTrajet(&TS6);
 
     // Affichage du catalogue
     Catalog.AfficherCatalogue();
 
     cout << endl;
     cout << "Voici les trajets correspondant à votre recherche simple" << endl;
-    Catalog.RechercheSimple(dep, arr3);
+    Catalog.RechercheSimple(E, G);
 
-    cout << "Voici les trajets correspondant à votre recherche complexe de " << dep << " à " << dep4 << endl;
-    Catalog.RechercheComplexe(dep, dep4);
+    cout << "Voici les trajets correspondant à votre recherche complexe de " << D << " à " << G << endl;
+    Catalog.RechercheComplexe(D, G);
 }

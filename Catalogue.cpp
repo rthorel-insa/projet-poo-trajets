@@ -116,12 +116,12 @@ void Catalogue::RechercheComplexe(char* depart, char* arrivee, int garde_fou) co
             if (strcmp(NvArrivee, arrivee) != 0)
             {
                 int nb = RechercheRecursive(NvArrivee, arrivee, garde_fou - 1);
-                /*
+                
                 if (nb == 1)
                 {
                     cout << courant->trajet->GetName() << endl;
                 }
-                    */
+                    
             }
         }
         courant = courant->suivant;
@@ -178,23 +178,27 @@ int Catalogue::RechercheRecursive(char* depart, char* arrivee, int garde_fou) co
             char** ListeArrivees_rec = courant_rec->trajet->GetArrivees();
             int NbSousTrajets_rec = courant_rec->trajet->GetNbTrajets();
 
-            // On parcourt le trajet afin de voir si l'arrivée recherchée est dans le trajet
-            for (int i = 0; i < NbSousTrajets_rec; i++)
+            char* DepartTrajet = courant_rec->trajet->GetDepart();
+            if (strcmp(DepartTrajet, depart) == 0)
             {
-                if (strcmp(*(ListeArrivees_rec + i),arrivee) == 0)
+                // On parcourt le trajet afin de voir si l'arrivée recherchée est dans le trajet
+                for (int i = 0; i < NbSousTrajets_rec; i++)
+                {
+                    if (strcmp(*(ListeArrivees_rec + i),arrivee) == 0)
+                    {
+                        cout << courant_rec->trajet->GetName() << endl;
+                        return 1;
+                    }
+                }
+
+                char* NvArrivee = ListeArrivees_rec[NbSousTrajets_rec - 1];
+
+                int nb = RechercheRecursive(NvArrivee, arrivee, garde_fou - 1);
+                if (nb == 1)
                 {
                     cout << courant_rec->trajet->GetName() << endl;
                     return 1;
                 }
-            }
-
-            char* NvArrivee = ListeArrivees_rec[NbSousTrajets_rec - 1];
-
-            int nb = RechercheRecursive(NvArrivee, arrivee, garde_fou - 1);
-            if (nb == 1)
-            {
-                cout << courant_rec->trajet->GetName() << endl;
-                return 1;
             }
             courant_rec = courant_rec->suivant;
         }
