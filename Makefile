@@ -39,6 +39,6 @@ clean:
 
 # Clean target (Windows PowerShell)
 clean-win:
-	del *.o *.exe 2>nul || echo Clean complete
+	del *.o *.exe trajets catalogue 2>nul || echo Clean complete
 
 .PHONY: all catalogue trajets valgrind clean clean-win
