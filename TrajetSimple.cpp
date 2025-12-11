@@ -35,8 +35,8 @@ char *TrajetSimple::GetDepart() const
 
 char **TrajetSimple::GetArrivees()
 {
-    ListeArrivees = &arrivee;
-    return ListeArrivees;
+    listeArrivees = &arrivee;
+    return listeArrivees;
 } //----- Fin de Méthode
 
 char *TrajetSimple::GetMoyen() const

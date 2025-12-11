@@ -32,38 +32,43 @@ public:
     // type Méthode ( liste des paramètres );
 
     virtual void AfficheTrajet() const = 0;
-    // Mode d'emploi : Méthode purement virtuelle (pas d'implémentation) permet uniquement de se diriger vers la méthode correspondant au type de classe
-    // Que dans le .h car purement virtuelle
-    // Contrat :
+    // Mode d'emploi : Affiche les informations du trajet (départ, arrivée, moyen)
+    // Méthode purement virtuelle implémentée par les classes dérivées
+    // Contrat : Aucun
 
     virtual char *GetDepart() const = 0;
-    // Mode d'emploi : renvoie si c'est un trajet simple ou composé
+    // Mode d'emploi : Retourne le lieu de départ du trajet
+    // Contrat : Retourne un pointeur valide vers une chaîne de caractères
 
     virtual char **GetArrivees() = 0;
+    // Mode d'emploi : Retourne la liste des arrivées du trajet
+    // Contrat : Retourne un tableau de pointeurs vers des chaînes de caractères
 
-    int GetNbTrajets() const { return NbSousTrajets; }
+    int GetNbTrajets() const { return nbSousTrajets; }
+    // Mode d'emploi : Retourne le nombre de sous-trajets composant ce trajet
+    // Contrat : Retourne un entier >= 1
 
     char *GetName() const { return name; }
+    // Mode d'emploi : Retourne le nom du trajet
+    // Contrat : Retourne un pointeur valide vers une chaîne de caractères
 
     //-------------------------------------------- Constructeurs - destructeur
 
-    Trajet(char *name_p, int nbSousTrajets_p) : NbSousTrajets (nbSousTrajets_p)
+    Trajet(char *name_p, int nbSousTrajets_p) : nbSousTrajets (nbSousTrajets_p)
     {
         name = new char[99];
         strcpy(name, name_p);
     }
-    // Mode d'emploi :
-    //
-    // Contrat :
-    //
+    // Mode d'emploi : Construit un trajet avec le nom et le nombre de sous-trajets spécifiés
+    // Contrat : name_p doit être un pointeur valide, nbSousTrajets_p doit être > 0
 
     // Constructeur par défaut permet de créer une liste d'objets
     Trajet() 
-        : name(NULL), NbSousTrajets(0)
+        : name(NULL), nbSousTrajets(0)
     {}
 
     // Copy constructor for deep copy
-    Trajet(const Trajet& other) : NbSousTrajets(other.NbSousTrajets)
+    Trajet(const Trajet& other) : nbSousTrajets(other.nbSousTrajets)
     {
         if (other.name != NULL)
         {
@@ -76,11 +81,35 @@ public:
         }
     }
 
+    // Assignment operator for deep copy
+    Trajet& operator=(const Trajet& other)
+    {
+        if (this != &other)
+        {
+            // Free existing memory
+            if (name != NULL)
+            {
+                delete[] name;
+            }
+            
+            // Deep copy
+            if (other.name != NULL)
+            {
+                name = new char[99];
+                strcpy(name, other.name);
+            }
+            else
+            {
+                name = NULL;
+            }
+            nbSousTrajets = other.nbSousTrajets;
+        }
+        return *this;
+    }
+
     virtual ~Trajet();
-    // Mode d'emploi :
-    //
-    // Contrat :
-    //
+    // Mode d'emploi : Libère la mémoire allouée pour le nom du trajet
+    // Contrat : Aucun
 
     //------------------------------------------------------------------ PRIVE
 
@@ -89,9 +118,9 @@ protected:
 
     //----------------------------------------------------- Attributs protégés
     char *name;
-    int NbSousTrajets;
+    int nbSousTrajets;
 };
 
 //-------------------------------- Autres définitions dépendantes de <Xxx>
 
-#endif // XXX_H
+#endif // Trajet_h

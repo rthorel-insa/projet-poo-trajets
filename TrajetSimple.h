@@ -28,43 +28,28 @@ class TrajetSimple : public Trajet
 
 public:
     //----------------------------------------------------- Méthodes publiques
-    // type Méthode ( liste des paramètres );
-    // Mode d'emploi :
-    //
-    // Contrat :
-    //
 
     char *GetDepart() const override;
-    // Mode d'emploi :
-    //
-    // Contrat :
-    //
+    // Mode d'emploi : Retourne le lieu de départ du trajet simple
+    // Contrat : Retourne un pointeur valide vers une chaîne de caractères
 
     char **GetArrivees() override;
-    // Mode d'emploi :
-    //
-    // Contrat :
-    //
+    // Mode d'emploi : Retourne la liste des arrivées (une seule pour un trajet simple)
+    // Contrat : Retourne un tableau de pointeurs vers des chaînes de caractères
 
     char *GetMoyen() const;
-    // Mode d'emploi :
-    //
-    // Contrat :
-    //
+    // Mode d'emploi : Retourne le moyen de transport utilisé
+    // Contrat : Retourne un pointeur valide vers une chaîne de caractères
 
-    void AfficheTrajet() const override; 
-    // Mode d'emploi :
-    //
-    // Contrat :
-    //
+    void AfficheTrajet() const override;
+    // Mode d'emploi : Affiche le trajet sous la forme "nom = de départ à arrivée en moyen"
+    // Contrat : Aucun
 
 
     //-------------------------------------------- Constructeurs - destructeur
-    TrajetSimple(char *name_p, int nbSousTrajets_p ,char *depart_p, char *arrivee_p, char *moyen_p) : Trajet(name_p, nbSousTrajets_p), ListeArrivees(NULL)
-    // Mode d'emploi :
-    //
-    // Contrat :
-    //
+    TrajetSimple(char *name_p, int nbSousTrajets_p ,char *depart_p, char *arrivee_p, char *moyen_p) : Trajet(name_p, nbSousTrajets_p), listeArrivees(NULL)
+    // Mode d'emploi : Construit un trajet simple avec départ, arrivée et moyen spécifiés
+    // Contrat : Tous les pointeurs doivent être valides
     {
         depart = new char[99];
         strcpy(depart, depart_p);
@@ -75,11 +60,11 @@ public:
     }
 
     TrajetSimple() 
-        : depart(NULL), arrivee(NULL), moyen(NULL), ListeArrivees(NULL)
+        : depart(NULL), arrivee(NULL), moyen(NULL), listeArrivees(NULL)
     {}
 
     // Copy constructor for deep copy
-    TrajetSimple(const TrajetSimple& other) : Trajet(other), ListeArrivees(NULL)
+    TrajetSimple(const TrajetSimple& other) : Trajet(other), listeArrivees(NULL)
     {
         if (other.depart != NULL)
         {
@@ -113,10 +98,8 @@ public:
     }
 
     ~TrajetSimple();
-    // Mode d'emploi :
-    //
-    // Contrat :
-    //
+    // Mode d'emploi : Libère la mémoire allouée pour départ, arrivée et moyen
+    // Contrat : Aucun
 
     //------------------------------------------------------------------ PRIVE
 
@@ -127,7 +110,7 @@ protected:
     char *depart;
     char *arrivee;
     char *moyen;
-    char** ListeArrivees;
+    char** listeArrivees;
 };
 
 //-------------------------------- Autres définitions dépendantes de <TrajetSimple>

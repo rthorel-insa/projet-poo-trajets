@@ -36,39 +36,41 @@ class Catalogue
 
 public:
     //----------------------------------------------------- Méthodes publiques
-    // type Méthode ( liste des paramètres );
 
     void AfficherCatalogue() const;
-    // Mode d'emploi :
-    //
-    // Contrat :
+    // Mode d'emploi : Affiche tous les trajets du catalogue avec leur numéro
+    // Contrat : Aucun
 
     void AjouterTrajet(Trajet *Traj);
-    // Mode d'emploi :
-    //
-    // Contrat :
+    // Mode d'emploi : Ajoute un trajet à la fin du catalogue
+    // Contrat : Traj doit être un pointeur valide vers un objet Trajet alloué dynamiquement
 
     void RechercheSimple(char * depart, char * arrivee) const;
-    // Mode d'emploi :
-    //
-    // Contrat :
+    // Mode d'emploi : Recherche et affiche les trajets directs entre depart et arrivee
+    // Contrat : depart et arrivee doivent être des pointeurs valides
 
     void RechercheComplexe(char * depart, char * arrivee, int garde_fou = 3) const;
-    // Le garde fou correspond au nombre de trajets maximums que peut composer le résultat de la recherche complexe
+    // Mode d'emploi : Recherche et affiche tous les trajets possibles avec escales
+    //                 garde_fou limite le nombre maximum de trajets composés
+    // Contrat : depart et arrivee doivent être des pointeurs valides, garde_fou > 0
 
     //-------------------------------------------- Constructeurs - destructeur
 
     Catalogue();
-    // Mode d'emploi :
-    //
-    // Contrat :
-    //
+    // Mode d'emploi : Construit un catalogue vide
+    // Contrat : Aucun
+
+    Catalogue(const Catalogue& other);
+    // Mode d'emploi : Constructeur de copie, effectue une copie profonde de tous les trajets
+    // Contrat : Aucun
+
+    Catalogue& operator=(const Catalogue& other);
+    // Mode d'emploi : Opérateur d'affectation, effectue une copie profonde de tous les trajets
+    // Contrat : Aucun
 
     ~Catalogue();
-    // Mode d'emploi :
-    //
-    // Contrat :
-    //
+    // Mode d'emploi : Libère la mémoire de tous les trajets du catalogue
+    // Contrat : Aucun
 
     //------------------------------------------------------------------ PRIVE
 

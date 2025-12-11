@@ -73,8 +73,8 @@ void Catalogue::RechercheSimple(char* depart, char* arrivee) const
     CelluleTrajet *courant = ensembleTrajets;
     while (courant != NULL)
     {
-        char * DepartTrajet = courant->trajet->GetDepart();
-        if (strcmp(depart, DepartTrajet) == 0)
+        char * departTrajet = courant->trajet->GetDepart();
+        if (strcmp(depart, departTrajet) == 0)
         {
             if (ContientDestination(courant->trajet, arrivee))
             {
@@ -161,6 +161,134 @@ Catalogue::Catalogue()
     nbTrajets = 0;
     ensembleTrajets = NULL;
 } //----- Fin de Catalogue
+
+Catalogue::Catalogue(const Catalogue& other)
+// Algorithme : Copie profonde de la liste chaînée de trajets
+{
+#ifdef MAP
+    cout << "Appel au constructeur de copie de <Catalogue>" << endl;
+#endif
+    nbTrajets = other.nbTrajets;
+    
+    if (other.ensembleTrajets == NULL)
+    {
+        ensembleTrajets = NULL;
+        return;
+    }
+    
+    // Copie du premier élément
+    CelluleTrajet *courantSource = other.ensembleTrajets;
+    CelluleTrajet *nouvelleCellule = new CelluleTrajet;
+    
+    // Déterminer le type de trajet et copier en conséquence
+    TrajetSimple* ts = dynamic_cast<TrajetSimple*>(courantSource->trajet);
+    if (ts != NULL)
+    {
+        nouvelleCellule->trajet = new TrajetSimple(*ts);
+    }
+    else
+    {
+        TrajetCompose* tc = dynamic_cast<TrajetCompose*>(courantSource->trajet);
+        nouvelleCellule->trajet = new TrajetCompose(*tc);
+    }
+    nouvelleCellule->suivant = NULL;
+    ensembleTrajets = nouvelleCellule;
+    
+    // Copie des éléments suivants
+    CelluleTrajet *courantDestination = nouvelleCellule;
+    courantSource = courantSource->suivant;
+    
+    while (courantSource != NULL)
+    {
+        nouvelleCellule = new CelluleTrajet;
+        
+        TrajetSimple* ts = dynamic_cast<TrajetSimple*>(courantSource->trajet);
+        if (ts != NULL)
+        {
+            nouvelleCellule->trajet = new TrajetSimple(*ts);
+        }
+        else
+        {
+            TrajetCompose* tc = dynamic_cast<TrajetCompose*>(courantSource->trajet);
+            nouvelleCellule->trajet = new TrajetCompose(*tc);
+        }
+        
+        nouvelleCellule->suivant = NULL;
+        courantDestination->suivant = nouvelleCellule;
+        courantDestination = nouvelleCellule;
+        courantSource = courantSource->suivant;
+    }
+} //----- Fin du constructeur de copie
+
+Catalogue& Catalogue::operator=(const Catalogue& other)
+// Algorithme : Libère la mémoire existante puis copie profonde
+{
+    if (this != &other)
+    {
+        // Libération de la mémoire existante
+        CelluleTrajet *courant = ensembleTrajets;
+        while (courant != NULL)
+        {
+            CelluleTrajet *suivant = courant->suivant;
+            delete courant->trajet;
+            delete courant;
+            courant = suivant;
+        }
+        
+        // Copie des attributs simples
+        nbTrajets = other.nbTrajets;
+        
+        if (other.ensembleTrajets == NULL)
+        {
+            ensembleTrajets = NULL;
+        }
+        else
+        {
+            // Copie du premier élément
+            CelluleTrajet *courantSource = other.ensembleTrajets;
+            CelluleTrajet *nouvelleCellule = new CelluleTrajet;
+            
+            TrajetSimple* ts = dynamic_cast<TrajetSimple*>(courantSource->trajet);
+            if (ts != NULL)
+            {
+                nouvelleCellule->trajet = new TrajetSimple(*ts);
+            }
+            else
+            {
+                TrajetCompose* tc = dynamic_cast<TrajetCompose*>(courantSource->trajet);
+                nouvelleCellule->trajet = new TrajetCompose(*tc);
+            }
+            nouvelleCellule->suivant = NULL;
+            ensembleTrajets = nouvelleCellule;
+            
+            // Copie des éléments suivants
+            CelluleTrajet *courantDestination = nouvelleCellule;
+            courantSource = courantSource->suivant;
+            
+            while (courantSource != NULL)
+            {
+                nouvelleCellule = new CelluleTrajet;
+                
+                TrajetSimple* ts = dynamic_cast<TrajetSimple*>(courantSource->trajet);
+                if (ts != NULL)
+                {
+                    nouvelleCellule->trajet = new TrajetSimple(*ts);
+                }
+                else
+                {
+                    TrajetCompose* tc = dynamic_cast<TrajetCompose*>(courantSource->trajet);
+                    nouvelleCellule->trajet = new TrajetCompose(*tc);
+                }
+                
+                nouvelleCellule->suivant = NULL;
+                courantDestination->suivant = nouvelleCellule;
+                courantDestination = nouvelleCellule;
+                courantSource = courantSource->suivant;
+            }
+        }
+    }
+    return *this;
+} //----- Fin de operator=
 
 Catalogue::~Catalogue()
 // Algorithme :
