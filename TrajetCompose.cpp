@@ -42,10 +42,10 @@ void TrajetCompose::AfficheTrajet() const
         }
     }
     cout << endl;
-}
-//----- Fin de Méthode
+} //----- Fin de AfficheTrajet
 
 char *TrajetCompose::GetDepart() const
+// Algorithme : Retourne le départ du premier sous-trajet si la liste n'est pas vide
 {
     if (ensembleTrajetsSimples != NULL)
     {
@@ -53,9 +53,10 @@ char *TrajetCompose::GetDepart() const
         return (courant->trajet)->GetDepart();
     }
     return (char *)"Erreur : aucun départ disponible";
-}
+} //----- Fin de GetDepart
 
 char **TrajetCompose::GetArrivees()
+// Algorithme : Parcourt tous les sous-trajets et remplit le tableau des arrivées
 {
     CelluleTrajetSimple *courant = ensembleTrajetsSimples;
     int count = 0;
@@ -66,7 +67,7 @@ char **TrajetCompose::GetArrivees()
         courant = courant->suivant;
     }
     return listeArrivees;
-}
+} //----- Fin de GetArrivees
 
 //-------------------------------------------- Constructeurs - destructeur
 TrajetCompose::TrajetCompose(char *name_p, int nbSousTrajets_p, TrajetSimple *listeTrajetsSimple_p) : Trajet(name_p, nbSousTrajets_p)
@@ -215,8 +216,7 @@ TrajetCompose &TrajetCompose::operator=(const TrajetCompose &other)
 } //----- Fin de operator=
 
 TrajetCompose::~TrajetCompose()
-// Algorithme :
-//
+// Algorithme : Libère listeArrivees puis parcourt et détruit tous les éléments de la liste chaînée
 {
 #ifdef MAP
     cout << "Appel au destructeur de <TrajetCompose>" << endl;

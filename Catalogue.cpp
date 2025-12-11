@@ -6,7 +6,7 @@
     e-mail               : romain.thorel@insa-lyon.fr et tristan.hausermann-pernet@insa-lyon.fr
 *************************************************************************/
 
-//---------- Réalisation de la classe <Trajet> (fichier Trajet.cpp) ------------
+//---------- Réalisation de la classe <Catalogue> (fichier Catalogue.cpp) ------------
 
 //---------------------------------------------------------------- INCLUDE
 
@@ -49,10 +49,10 @@ void Catalogue::AjouterTrajet(Trajet *Traj)
         }
         courant->suivant = nouveau;
     }
-}
-//----- Fin de Méthode
+} //----- Fin de AjouterTrajet
 
 void Catalogue::AfficherCatalogue() const
+// Algorithme : Parcourt la liste chaînée et affiche chaque trajet avec son numéro
 {
     CelluleTrajet *courant = ensembleTrajets;
     int count = 1;
@@ -63,7 +63,7 @@ void Catalogue::AfficherCatalogue() const
         courant = courant->suivant;
         count++;
     }
-}
+} //----- Fin de AfficherCatalogue
 
 void Catalogue::RechercheSimple(char *depart, char *arrivee) const
 // Algorithme : Parcourt le catalogue et affiche les trajets dont le départ et l'arrivée correspondent
@@ -92,14 +92,14 @@ void Catalogue::RechercheSimple(char *depart, char *arrivee) const
     {
         cout << "Aucun trajet trouvé." << endl;
     }
-}
+} //----- Fin de RechercheSimple
 
 void Catalogue::RechercheComplexe(char *depart, char *arrivee, int garde_fou) const
 // Algorithme : Lance la recherche récursive pour trouver tous les chemins possibles avec escales
 {
     cout << "Voici les trajets correspondant à votre recherche complexe de " << depart << " à " << arrivee << endl;
     RechercheComplexeRecursive(depart, arrivee, garde_fou, 0);
-}
+} //----- Fin de RechercheComplexe
 
 void Catalogue::RechercheComplexeRecursive(char *depart, char *arrivee, int garde_fou, int profondeur) const
 // Algorithme : Recherche récursive avec backtracking
@@ -156,12 +156,11 @@ void Catalogue::RechercheComplexeRecursive(char *depart, char *arrivee, int gard
 
         courant = courant->suivant;
     }
-}
+} //----- Fin de RechercheComplexeRecursive
 
 //-------------------------------------------- Constructeurs - destructeur
 Catalogue::Catalogue()
-// Algorithme :
-//
+// Algorithme : Initialise un catalogue vide avec nbTrajets à 0 et ensembleTrajets à NULL
 {
 #ifdef MAP
     cout << "Appel au constructeur de <Catalogue>" << endl;
@@ -302,8 +301,7 @@ Catalogue &Catalogue::operator=(const Catalogue &other)
 } //----- Fin de operator=
 
 Catalogue::~Catalogue()
-// Algorithme :
-//
+// Algorithme : Parcourt et détruit tous les trajets et cellules de la liste chaînée
 {
 #ifdef MAP
     cout << "Appel au destructeur de <Catalogue>" << endl;
@@ -337,7 +335,7 @@ bool Catalogue::ContientDestination(Trajet *trajet, char *destination) const
         }
     }
     return false;
-}
+} //----- Fin de ContientDestination
 
 bool Catalogue::CheminExiste(char *depart, char *arrivee, int garde_fou) const
 // Algorithme : Vérifie récursivement s'il existe un chemin de depart à arrivee
@@ -374,4 +372,4 @@ bool Catalogue::CheminExiste(char *depart, char *arrivee, int garde_fou) const
     }
 
     return false;
-}
+} //----- Fin de CheminExiste

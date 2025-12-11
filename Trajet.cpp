@@ -22,16 +22,10 @@ using namespace std;
 //----------------------------------------------------------------- PUBLIC
 
 //----------------------------------------------------- Méthodes publiques
-// type Trajet::Méthode ( liste des paramètres )
-// Algorithme :
-//
-//{
-//} //----- Fin de Méthode
 
 //-------------------------------------------- Constructeurs - destructeur
 Trajet::~Trajet()
-// Algorithme :
-//
+// Algorithme : Libère la mémoire allouée pour le nom du trajet
 {
 #ifdef MAP
     cout << "Appel au destructeur de <Trajet>" << endl;

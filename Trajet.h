@@ -18,9 +18,12 @@
 //------------------------------------------------------------------ Types
 
 //------------------------------------------------------------------------
-// Rôle de la classe <Xxx>
+// Rôle de la classe <Trajet>
 //
-//
+// Classe abstraite de base représentant un trajet entre deux villes.
+// Elle définit l'interface commune pour tous les types de trajets
+// (simples ou composés) et permet la gestion polymorphique d'une collection
+// hétérogène de trajets.
 //------------------------------------------------------------------------
 
 class Trajet
@@ -29,7 +32,6 @@ class Trajet
 
 public:
     //----------------------------------------------------- Méthodes publiques
-    // type Méthode ( liste des paramètres );
 
     virtual void AfficheTrajet() const = 0;
     // Mode d'emploi : Affiche les informations du trajet (départ, arrivée, moyen)
@@ -68,14 +70,17 @@ public:
     // Constructeur par défaut permet de créer une liste d'objets
     Trajet()
         : name(NULL), nbSousTrajets(0)
+    // Mode d'emploi : Construit un trajet vide sans nom ni sous-trajets
+    // Contrat : Aucun
     {
 #ifdef MAP
         cout << "Appel au constructeur par défaut de <Trajet>" << endl;
 #endif
     }
 
-    // Copy constructor for deep copy
     Trajet(const Trajet &other) : nbSousTrajets(other.nbSousTrajets)
+    // Mode d'emploi : Constructeur de copie, effectue une copie profonde du nom
+    // Contrat : Aucun
     {
 #ifdef MAP
         cout << "Appel au constructeur de copie de <Trajet>" << endl;
@@ -91,21 +96,20 @@ public:
         }
     }
 
-    // Assignment operator for deep copy
     Trajet &operator=(const Trajet &other)
+    // Mode d'emploi : Opérateur d'affectation, effectue une copie profonde du nom
+    // Contrat : Aucun
     {
 #ifdef MAP
         cout << "Appel à l'operator= de <Trajet>" << endl;
 #endif
         if (this != &other)
         {
-            // Free existing memory
             if (name != NULL)
             {
                 delete[] name;
             }
 
-            // Deep copy
             if (other.name != NULL)
             {
                 name = new char[99];
@@ -133,7 +137,4 @@ protected:
     char *name;
     int nbSousTrajets;
 };
-
-//-------------------------------- Autres définitions dépendantes de <Xxx>
-
 #endif // Trajet_h

@@ -19,7 +19,9 @@
 //------------------------------------------------------------------------
 // Rôle de la classe <TrajetSimple>
 //
-//
+// Représente un trajet direct entre une ville de départ et une ville
+// d'arrivée, effectué avec un moyen de transport unique (train, avion, auto...).
+// C'est la brique élémentaire qui compose les trajets complexes.
 //------------------------------------------------------------------------
 
 class TrajetSimple : public Trajet
@@ -63,14 +65,17 @@ public:
 
     TrajetSimple()
         : depart(NULL), arrivee(NULL), moyen(NULL), listeArrivees(NULL)
+    // Mode d'emploi : Construit un trajet simple vide
+    // Contrat : Aucun
     {
 #ifdef MAP
         cout << "Appel au constructeur par défaut de <TrajetSimple>" << endl;
 #endif
     }
 
-    // Copy constructor for deep copy
     TrajetSimple(const TrajetSimple &other) : Trajet(other), listeArrivees(NULL)
+    // Mode d'emploi : Constructeur de copie, effectue une copie profonde de depart, arrivee et moyen
+    // Contrat : Aucun
     {
 #ifdef MAP
         cout << "Appel au constructeur de copie de <TrajetSimple>" << endl;

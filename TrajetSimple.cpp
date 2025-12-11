@@ -29,32 +29,35 @@ using namespace std;
 //{
 //} //----- Fin de Méthode
 char *TrajetSimple::GetDepart() const
+// Algorithme : Retourne simplement le pointeur vers la chaîne de caractères depart
 {
     return depart;
-} //----- Fin de Méthode
+} //----- Fin de GetDepart
 
 char **TrajetSimple::GetArrivees()
+// Algorithme : Initialise listeArrivees avec l'adresse de arrivee et retourne ce tableau
 {
     listeArrivees = &arrivee;
     return listeArrivees;
-} //----- Fin de Méthode
+} //----- Fin de GetArrivees
 
 char *TrajetSimple::GetMoyen() const
+// Algorithme : Retourne simplement le pointeur vers la chaîne de caractères moyen
 {
     return moyen;
-} //----- Fin de Méthode
+} //----- Fin de GetMoyen
 
 void TrajetSimple::AfficheTrajet() const
+// Algorithme : Affiche le trajet au format "nom = de départ à arrivée en moyen"
 {
     cout << name << " = de " << depart << " à " << arrivee << " en " << moyen << endl;
-}
+} //----- Fin de AfficheTrajet
 
 //-------------------------------------------- Constructeurs - destructeur
 // Constructeur inline dans le .h donc on doit pas le redéfinir dans le .cpp
 
 TrajetSimple::~TrajetSimple()
-// Algorithme :
-//
+// Algorithme : Libère la mémoire allouée pour depart, arrivee et moyen
 {
 #ifdef MAP
     cout << "Appel au destructeur de <TrajetSimple>" << endl;

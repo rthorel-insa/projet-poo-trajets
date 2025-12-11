@@ -27,7 +27,10 @@ typedef struct CelluleTrajet
 //------------------------------------------------------------------------
 // Rôle de la classe <Catalogue>
 //
-//
+// Gère une collection hétérogène de trajets (simples et composés).
+// Permet d'ajouter, d'afficher et de rechercher des trajets selon deux modes :
+// - Recherche simple : trouve les trajets directs entre deux villes
+// - Recherche complexe : trouve tous les chemins possibles avec escales
 //------------------------------------------------------------------------
 
 class Catalogue
@@ -77,18 +80,19 @@ public:
 protected:
     //----------------------------------------------------- Méthodes protégées
     bool ContientDestination(Trajet *trajet, char *destination) const;
-    // Vérifie si une destination est présente dans les arrivées d'un trajet
+    // Mode d'emploi : Vérifie si une destination est présente dans les arrivées d'un trajet
+    // Contrat : trajet et destination doivent être des pointeurs valides
 
     void RechercheComplexeRecursive(char *depart, char *arrivee, int garde_fou, int profondeur) const;
-    // Méthode récursive pour la recherche complexe avec indentation selon la profondeur
+    // Mode d'emploi : Méthode récursive pour la recherche complexe avec indentation selon la profondeur
+    // Contrat : depart et arrivee doivent être des pointeurs valides, garde_fou > 0
 
     bool CheminExiste(char *depart, char *arrivee, int garde_fou) const;
-    // Vérifie s'il existe un chemin entre depart et arrivee avec le garde-fou donné
+    // Mode d'emploi : Vérifie s'il existe un chemin entre depart et arrivee avec le garde-fou donné
+    // Contrat : depart et arrivee doivent être des pointeurs valides, garde_fou > 0
 
     //----------------------------------------------------- Attributs protégés
     CelluleTrajet *ensembleTrajets;
     int nbTrajets;
-
-    //-------------------------------- Autres définitions dépendantes de <Catalogue>
 };
 #endif // Catalogue_H

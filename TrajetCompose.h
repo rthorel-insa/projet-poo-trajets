@@ -24,7 +24,10 @@ typedef struct CelluleTrajetSimple
 //------------------------------------------------------------------------
 // Rôle de la classe <TrajetCompose>
 //
-//
+// Représente un trajet complexe composé d'une succession de trajets simples.
+// Chaque sous-trajet doit être cohérent : l'arrivée du trajet N doit
+// correspondre au départ du trajet N+1. La classe gère automatiquement
+// cette validation lors de la construction.
 //------------------------------------------------------------------------
 
 class TrajetCompose : public Trajet
