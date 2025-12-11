@@ -25,16 +25,11 @@ using namespace std;
 
 //-------------------------------------------- Constructeurs - destructeur
 Trajet::~Trajet()
-// Algorithme : Libère la mémoire allouée pour le nom du trajet
+// Algorithme : Destructeur virtuel de base
 {
 #ifdef MAP
     cout << "Appel au destructeur de <Trajet>" << endl;
 #endif
-
-    if (name != NULL)
-    {
-        delete[] name;
-    }
 } //----- Fin de ~Trajet
 
 //------------------------------------------------------------------ PRIVE

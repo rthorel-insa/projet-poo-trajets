@@ -44,11 +44,11 @@ public:
     // Contrat : Retourne un pointeur valide vers une chaîne de caractères
 
     void AfficheTrajet() const override;
-    // Mode d'emploi : Affiche le trajet sous la forme "nom = de départ à arrivée en moyen"
+    // Mode d'emploi : Affiche le trajet sous la forme "de départ à arrivée en moyen"
     // Contrat : Aucun
 
     //-------------------------------------------- Constructeurs - destructeur
-    TrajetSimple(char *name_p, int nbSousTrajets_p, char *depart_p, char *arrivee_p, char *moyen_p) : Trajet(name_p, nbSousTrajets_p), listeArrivees(NULL)
+    TrajetSimple(int nbSousTrajets_p, char *depart_p, char *arrivee_p, char *moyen_p) : Trajet(nbSousTrajets_p), listeArrivees(NULL)
     // Mode d'emploi : Construit un trajet simple avec départ, arrivée et moyen spécifiés
     // Contrat : Tous les pointeurs doivent être valides
     {
@@ -110,6 +110,10 @@ public:
             moyen = NULL;
         }
     }
+
+    TrajetSimple &operator=(const TrajetSimple &other);
+    // Mode d'emploi : Opérateur d'affectation, effectue une copie profonde de depart, arrivee et moyen
+    // Contrat : Aucun
 
     ~TrajetSimple();
     // Mode d'emploi : Libère la mémoire allouée pour départ, arrivée et moyen

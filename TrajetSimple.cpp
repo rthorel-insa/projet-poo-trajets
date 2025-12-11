@@ -48,13 +48,72 @@ char *TrajetSimple::GetMoyen() const
 } //----- Fin de GetMoyen
 
 void TrajetSimple::AfficheTrajet() const
-// Algorithme : Affiche le trajet au format "nom = de départ à arrivée en moyen"
+// Algorithme : Affiche le trajet au format "de départ à arrivée en moyen"
 {
-    cout << name << " = de " << depart << " à " << arrivee << " en " << moyen << endl;
+    cout << "de " << depart << " à " << arrivee << " en " << moyen << endl;
 } //----- Fin de AfficheTrajet
 
 //-------------------------------------------- Constructeurs - destructeur
 // Constructeur inline dans le .h donc on doit pas le redéfinir dans le .cpp
+
+TrajetSimple &TrajetSimple::operator=(const TrajetSimple &other)
+// Algorithme : Libère la mémoire existante puis copie profonde de depart, arrivee et moyen
+{
+#ifdef MAP
+    cout << "Appel à l'operator= de <TrajetSimple>" << endl;
+#endif
+    if (this != &other)
+    {
+        // Appel à l'operator= de la classe de base
+        Trajet::operator=(other);
+
+        // Libération de la mémoire existante
+        if (depart != NULL)
+        {
+            delete[] depart;
+        }
+        if (arrivee != NULL)
+        {
+            delete[] arrivee;
+        }
+        if (moyen != NULL)
+        {
+            delete[] moyen;
+        }
+
+        // Copie profonde des attributs
+        if (other.depart != NULL)
+        {
+            depart = new char[99];
+            strcpy(depart, other.depart);
+        }
+        else
+        {
+            depart = NULL;
+        }
+
+        if (other.arrivee != NULL)
+        {
+            arrivee = new char[99];
+            strcpy(arrivee, other.arrivee);
+        }
+        else
+        {
+            arrivee = NULL;
+        }
+
+        if (other.moyen != NULL)
+        {
+            moyen = new char[99];
+            strcpy(moyen, other.moyen);
+        }
+        else
+        {
+            moyen = NULL;
+        }
+    }
+    return *this;
+} //----- Fin de operator=
 
 TrajetSimple::~TrajetSimple()
 // Algorithme : Libère la mémoire allouée pour depart, arrivee et moyen

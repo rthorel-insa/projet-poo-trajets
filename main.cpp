@@ -25,28 +25,23 @@ int main()
     char lyon[] = "Lyon";
     char bordeaux[] = "Bordeaux";
     char train[] = "Train";
-    char nom1[] = "TS1";
-    TrajetSimple *TS1 = new TrajetSimple(nom1, 1, lyon, bordeaux, train);
+    TrajetSimple *TS1 = new TrajetSimple(1, lyon, bordeaux, train);
 
     char paris[] = "Paris";
     char automobile[] = "Auto";
-    char nom2[] = "TS3";
-    TrajetSimple *TS3 = new TrajetSimple(nom2, 1, lyon, paris, automobile);
+    TrajetSimple *TS3 = new TrajetSimple(1, lyon, paris, automobile);
 
     // Création d'un trajet composé (Lyon -> Marseille -> Paris)
     char marseille[] = "Marseille";
     char bateau[] = "Bateau";
-    char nom3[] = "TS2-1";
     char avion[] = "Avion";
-    char nom4[] = "TS2-2";
 
-    // Tableau d'objets TrajetSimple (pas de pointeurs pour la construction)
-    TrajetSimple ListeTS[2];
-    ListeTS[0] = TrajetSimple(nom3, 1, lyon, marseille, bateau);
-    ListeTS[1] = TrajetSimple(nom4, 1, marseille, paris, avion);
+    // Tableau d'objets TrajetSimple initialisés directement
+    TrajetSimple ListeTS[2] = {
+        TrajetSimple(1, lyon, marseille, bateau),
+        TrajetSimple(1, marseille, paris, avion)};
 
-    char nom5[] = "TC2";
-    TrajetCompose *TC2 = new TrajetCompose(nom5, 2, ListeTS);
+    TrajetCompose *TC2 = new TrajetCompose(2, ListeTS);
 
     // Création du catalogue et ajout des trajets initiaux
     Catalogue Catalog;
@@ -101,7 +96,6 @@ int main()
                 char *tab_depart = new char[99];
                 char *tab_arrivee = new char[99];
                 char *tab_moyen = new char[99];
-                char *tab_nom = new char[99];
                 char arrivee_precedente[99];
                 bool premiere_iteration = true;
 
@@ -130,10 +124,8 @@ int main()
                     cin.getline(tab_arrivee, 99);
                     cout << "Quel est le moyen du trajet N° " << i << endl;
                     cin.getline(tab_moyen, 99);
-                    cout << "Quel est le nom du trajet N° " << i << endl;
-                    cin.getline(tab_nom, 99);
 
-                    pointeurTS[i] = TrajetSimple(tab_nom, 1, tab_depart, tab_arrivee, tab_moyen);
+                    pointeurTS[i] = TrajetSimple(1, tab_depart, tab_arrivee, tab_moyen);
 
                     // Sauvegarde de l'arrivée pour valider le prochain trajet
                     strcpy(arrivee_precedente, tab_arrivee);
@@ -145,12 +137,8 @@ int main()
                     if (nbTrajets > 1)
                     {
                         // Création d'un TRAJET COMPOSÉ
-                        char *tab_nom_TC = new char[99];
-                        cout << "Quel est le nom du trajet composé" << endl;
-                        cin.getline(tab_nom_TC, 99);
-                        TrajetCompose *TC = new TrajetCompose(tab_nom_TC, nbTrajets, pointeurTS);
+                        TrajetCompose *TC = new TrajetCompose(nbTrajets, pointeurTS);
                         Catalog.AjouterTrajet(TC);
-                        delete[] tab_nom_TC;
                     }
                     else
                     {
@@ -166,7 +154,6 @@ int main()
                 delete[] tab_depart;
                 delete[] tab_arrivee;
                 delete[] tab_moyen;
-                delete[] tab_nom;
             }
             break;
         }

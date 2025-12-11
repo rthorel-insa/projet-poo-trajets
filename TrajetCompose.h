@@ -50,7 +50,7 @@ public:
     // Contrat : Retourne un tableau de pointeurs vers des chaînes de caractères
 
     //-------------------------------------------- Constructeurs - destructeur
-    TrajetCompose(char *name_p, int nbSousTrajets_p, TrajetSimple *listeTrajetsSimple_p);
+    TrajetCompose(int nbSousTrajets_p, TrajetSimple *listeTrajetsSimple_p);
     // Mode d'emploi : Construit un trajet composé à partir d'un tableau de trajets simples
     // Contrat : listeTrajetsSimple_p doit pointer vers un tableau de nbSousTrajets_p éléments
     //           Les trajets doivent être cohérents (arrivée[i] = départ[i+1])

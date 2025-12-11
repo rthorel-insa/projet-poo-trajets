@@ -69,6 +69,7 @@ void Catalogue::RechercheSimple(char *depart, char *arrivee) const
 // Algorithme : Parcourt le catalogue et affiche les trajets dont le départ et l'arrivée correspondent
 {
     cout << "Voici les trajets correspondant à votre recherche simple" << endl;
+    cout << "--------------------------------------------------" << endl;
     bool trouve = false;
     CelluleTrajet *courant = ensembleTrajets;
 
@@ -83,6 +84,7 @@ void Catalogue::RechercheSimple(char *depart, char *arrivee) const
             if (ContientDestination(courant->trajet, arrivee))
             {
                 courant->trajet->AfficheTrajet();
+                cout << endl;
                 trouve = true;
             }
         }
@@ -92,13 +94,25 @@ void Catalogue::RechercheSimple(char *depart, char *arrivee) const
     {
         cout << "Aucun trajet trouvé." << endl;
     }
+    cout << "--------------------------------------------------" << endl;
 } //----- Fin de RechercheSimple
 
 void Catalogue::RechercheComplexe(char *depart, char *arrivee, int garde_fou) const
 // Algorithme : Lance la recherche récursive pour trouver tous les chemins possibles avec escales
 {
     cout << "Voici les trajets correspondant à votre recherche complexe de " << depart << " à " << arrivee << endl;
-    RechercheComplexeRecursive(depart, arrivee, garde_fou, 0);
+    cout << "--------------------------------------------------" << endl;
+
+    // Vérifier si un chemin existe avant de lancer la recherche récursive
+    if (!CheminExiste(depart, arrivee, garde_fou))
+    {
+        cout << "Aucun trajet trouvé." << endl;
+    }
+    else
+    {
+        RechercheComplexeRecursive(depart, arrivee, garde_fou, 0);
+    }
+    cout << "--------------------------------------------------" << endl;
 } //----- Fin de RechercheComplexe
 
 void Catalogue::RechercheComplexeRecursive(char *depart, char *arrivee, int garde_fou, int profondeur) const
@@ -129,6 +143,7 @@ void Catalogue::RechercheComplexeRecursive(char *depart, char *arrivee, int gard
                     cout << "  ";
                 }
                 courant->trajet->AfficheTrajet();
+                cout << endl;
             }
             else
             {
@@ -147,6 +162,7 @@ void Catalogue::RechercheComplexeRecursive(char *depart, char *arrivee, int gard
                         cout << "  ";
                     }
                     courant->trajet->AfficheTrajet();
+                    cout << endl;
 
                     // Appel récursif
                     RechercheComplexeRecursive(derniereArrivee, arrivee, garde_fou - 1, profondeur + 1);

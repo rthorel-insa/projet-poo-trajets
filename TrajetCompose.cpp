@@ -29,7 +29,6 @@ void TrajetCompose::AfficheTrajet() const
 // Algorithme : Parcourt la liste chaînée et affiche chaque sous-trajet
 {
     CelluleTrajetSimple *courant = ensembleTrajetsSimples;
-    cout << name << " = ";
 
     // Affichage de chaque segment du trajet composé
     while (courant != NULL)
@@ -70,7 +69,7 @@ char **TrajetCompose::GetArrivees()
 } //----- Fin de GetArrivees
 
 //-------------------------------------------- Constructeurs - destructeur
-TrajetCompose::TrajetCompose(char *name_p, int nbSousTrajets_p, TrajetSimple *listeTrajetsSimple_p) : Trajet(name_p, nbSousTrajets_p)
+TrajetCompose::TrajetCompose(int nbSousTrajets_p, TrajetSimple *listeTrajetsSimple_p) : Trajet(nbSousTrajets_p)
 /* Algorithme:
     - Allocation de mémoire pour le tableau des arrivées
     - Création d'une liste chaînée de trajets simples par copie profonde
@@ -98,7 +97,7 @@ TrajetCompose::TrajetCompose(char *name_p, int nbSousTrajets_p, TrajetSimple *li
     for (int i = 1; i < nbSousTrajets; i++)
     {
         // VALIDATION : l'arrivée du trajet précédent doit être le départ du suivant
-        if (strcmp(*(celluleActuelle->trajet->GetArrivees()), l_TS_p[i].GetDepart()) == 0)
+        if (strcmp(listeTrajetsSimple_p[i - 1].GetArrivees()[0], listeTrajetsSimple_p[i].GetDepart()) == 0)
         {
             // Création d'une nouvelle cellule
             CelluleTrajetSimple *celluleSuivante = new CelluleTrajetSimple;

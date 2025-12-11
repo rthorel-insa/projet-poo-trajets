@@ -50,27 +50,21 @@ public:
     // Mode d'emploi : Retourne le nombre de sous-trajets composant ce trajet
     // Contrat : Retourne un entier >= 1
 
-    char *GetName() const { return name; }
-    // Mode d'emploi : Retourne le nom du trajet
-    // Contrat : Retourne un pointeur valide vers une chaîne de caractères
-
     //-------------------------------------------- Constructeurs - destructeur
 
-    Trajet(char *name_p, int nbSousTrajets_p) : nbSousTrajets(nbSousTrajets_p)
+    Trajet(int nbSousTrajets_p) : nbSousTrajets(nbSousTrajets_p)
     {
 #ifdef MAP
         cout << "Appel au constructeur de <Trajet>" << endl;
 #endif
-        name = new char[99];
-        strcpy(name, name_p);
     }
-    // Mode d'emploi : Construit un trajet avec le nom et le nombre de sous-trajets spécifiés
-    // Contrat : name_p doit être un pointeur valide, nbSousTrajets_p doit être > 0
+    // Mode d'emploi : Construit un trajet avec le nombre de sous-trajets spécifié
+    // Contrat : nbSousTrajets_p doit être > 0
 
     // Constructeur par défaut permet de créer une liste d'objets
     Trajet()
-        : name(NULL), nbSousTrajets(0)
-    // Mode d'emploi : Construit un trajet vide sans nom ni sous-trajets
+        : nbSousTrajets(0)
+    // Mode d'emploi : Construit un trajet vide
     // Contrat : Aucun
     {
 #ifdef MAP
@@ -79,25 +73,16 @@ public:
     }
 
     Trajet(const Trajet &other) : nbSousTrajets(other.nbSousTrajets)
-    // Mode d'emploi : Constructeur de copie, effectue une copie profonde du nom
+    // Mode d'emploi : Constructeur de copie
     // Contrat : Aucun
     {
 #ifdef MAP
         cout << "Appel au constructeur de copie de <Trajet>" << endl;
 #endif
-        if (other.name != NULL)
-        {
-            name = new char[99];
-            strcpy(name, other.name);
-        }
-        else
-        {
-            name = NULL;
-        }
     }
 
     Trajet &operator=(const Trajet &other)
-    // Mode d'emploi : Opérateur d'affectation, effectue une copie profonde du nom
+    // Mode d'emploi : Opérateur d'affectation
     // Contrat : Aucun
     {
 #ifdef MAP
@@ -105,27 +90,13 @@ public:
 #endif
         if (this != &other)
         {
-            if (name != NULL)
-            {
-                delete[] name;
-            }
-
-            if (other.name != NULL)
-            {
-                name = new char[99];
-                strcpy(name, other.name);
-            }
-            else
-            {
-                name = NULL;
-            }
             nbSousTrajets = other.nbSousTrajets;
         }
         return *this;
     }
 
     virtual ~Trajet();
-    // Mode d'emploi : Libère la mémoire allouée pour le nom du trajet
+    // Mode d'emploi : Destructeur virtuel
     // Contrat : Aucun
 
     //------------------------------------------------------------------ PRIVE
@@ -134,7 +105,6 @@ protected:
     //----------------------------------------------------- Méthodes protégées
 
     //----------------------------------------------------- Attributs protégés
-    char *name;
     int nbSousTrajets;
 };
 #endif // Trajet_h
