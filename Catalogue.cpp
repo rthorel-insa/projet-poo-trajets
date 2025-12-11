@@ -68,6 +68,8 @@ void Catalogue::AfficherCatalogue() const
 
 void Catalogue::RechercheSimple(char* depart, char* arrivee) const
 {
+    cout << "Voici les trajets correspondant à votre recherche simple" << endl;
+    bool trouve = false;
     CelluleTrajet *courant = ensembleTrajets;
     while (courant != NULL)
     {
@@ -76,21 +78,27 @@ void Catalogue::RechercheSimple(char* depart, char* arrivee) const
         {
             if (ContientDestination(courant->trajet, arrivee))
             {
-                cout << "(" << courant->trajet->GetName() << ")" << endl;
+                courant->trajet->AfficheTrajet();
+                trouve = true;
             }
         }
         courant = courant->suivant;
+    }
+    if (!trouve)
+    {
+        cout << "Aucun trajet trouvé." << endl;
     }
 }
 
 void Catalogue::RechercheComplexe(char* depart, char* arrivee, int garde_fou) const
 {
-    // Cas de base: destination atteinte ou limite de profondeur
-    if (strcmp(depart, arrivee) == 0)
-    {
-        return;
-    }
-    
+    cout << "Voici les trajets correspondant à votre recherche complexe de " << depart << " à " << arrivee << endl;
+    RechercheComplexeRecursive(depart, arrivee, garde_fou, 0);
+}
+
+void Catalogue::RechercheComplexeRecursive(char* depart, char* arrivee, int garde_fou, int profondeur) const
+{
+    // Cas de base: limite de profondeur atteinte
     if (garde_fou == 0)
     {
         return;
@@ -107,20 +115,35 @@ void Catalogue::RechercheComplexe(char* depart, char* arrivee, int garde_fou) co
             // Vérifier si la destination finale est dans ce trajet
             if (ContientDestination(courant->trajet, arrivee))
             {
-                cout << courant->trajet->GetName() << endl;
-                return;
+                // Trajet direct trouvé - afficher
+                for (int i = 0; i < profondeur; i++)
+                {
+                    cout << "  ";
+                }
+                courant->trajet->AfficheTrajet();
             }
+            else
+            {
+                // Sinon, continuer récursivement depuis la dernière arrivée
+                char** listeArrivees = courant->trajet->GetArrivees();
+                int nbSousTrajets = courant->trajet->GetNbTrajets();
+                char* derniereArrivee = listeArrivees[nbSousTrajets - 1];
 
-            // Sinon, continuer récursivement depuis la dernière arrivée
-            char** listeArrivees = courant->trajet->GetArrivees();
-            int nbSousTrajets = courant->trajet->GetNbTrajets();
-            char* derniereArrivee = listeArrivees[nbSousTrajets - 1];
-
-            // Appel récursif
-            RechercheComplexe(derniereArrivee, arrivee, garde_fou - 1);
-            
-            // Afficher ce trajet (s'affichera lors du retour de récursion)
-            cout << courant->trajet->GetName() << endl;
+                // Essayer de continuer depuis cette arrivée
+                // On vérifie d'abord s'il existe un chemin vers la destination
+                if (CheminExiste(derniereArrivee, arrivee, garde_fou - 1))
+                {
+                    // Afficher ce trajet car il fait partie d'un chemin valide
+                    for (int i = 0; i < profondeur; i++)
+                    {
+                        cout << "  ";
+                    }
+                    courant->trajet->AfficheTrajet();
+                    
+                    // Appel récursif
+                    RechercheComplexeRecursive(derniereArrivee, arrivee, garde_fou - 1, profondeur + 1);
+                }
+            }
         }
         
         courant = courant->suivant;
@@ -174,5 +197,40 @@ bool Catalogue::ContientDestination(Trajet* trajet, char* destination) const
             return true;
         }
     }
+    return false;
+}
+
+bool Catalogue::CheminExiste(char* depart, char* arrivee, int garde_fou) const
+// Algorithme : Vérifie récursivement s'il existe un chemin de depart à arrivee
+{
+    if (garde_fou == 0)
+    {
+        return false;
+    }
+    
+    CelluleTrajet* courant = ensembleTrajets;
+    while (courant != NULL)
+    {
+        if (strcmp(courant->trajet->GetDepart(), depart) == 0)
+        {
+            // Si ce trajet contient directement la destination
+            if (ContientDestination(courant->trajet, arrivee))
+            {
+                return true;
+            }
+            
+            // Sinon, vérifier récursivement depuis la dernière arrivée
+            char** listeArrivees = courant->trajet->GetArrivees();
+            int nbSousTrajets = courant->trajet->GetNbTrajets();
+            char* derniereArrivee = listeArrivees[nbSousTrajets - 1];
+            
+            if (CheminExiste(derniereArrivee, arrivee, garde_fou - 1))
+            {
+                return true;
+            }
+        }
+        courant = courant->suivant;
+    }
+    
     return false;
 }

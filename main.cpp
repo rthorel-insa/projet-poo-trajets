@@ -140,13 +140,15 @@ int main()
                             char* tab_nom_TC = new char[99];
                             cout << "Quel est le nom du trajet composé" << endl;
                             cin.getline(tab_nom_TC, 99);
-                            TrajetCompose TC(tab_nom_TC, nbTrajets, pointeurTS); 
-                            Catalog.AjouterTrajet(&TC);
+                            TrajetCompose* TC = new TrajetCompose(tab_nom_TC, nbTrajets, pointeurTS); 
+                            Catalog.AjouterTrajet(TC);
                             delete[] tab_nom_TC;
                         }
                         else
                         {
-                            Catalog.AjouterTrajet(pointeurTS);
+                            // Pour un trajet simple, créer une copie dynamique
+                            TrajetSimple* TS = new TrajetSimple(pointeurTS[0]);
+                            Catalog.AjouterTrajet(TS);
                         }
                         trajetValide = true;
                     }

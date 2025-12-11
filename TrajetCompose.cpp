@@ -104,10 +104,10 @@ TrajetCompose::TrajetCompose(char* name_p, int nbSousTrajets_p, TrajetSimple *li
             CelluleTrajetSimple *celluleSuivante = new CelluleTrajetSimple;
             celluleActuelle->suivant = celluleSuivante;
 
-            // Copie des valeurs du tableau récupéré 
-            TrajetSimple *TrajetCopy = new TrajetSimple(l_TS_p[i].GetName(), 1, l_TS_p[i].GetDepart(), *l_TS_p[i].GetArrivees(), l_TS_p->GetMoyen());
+            // Copie du trajet simple avec le constructeur de copie
+            TrajetSimple *TrajetCopy = new TrajetSimple(l_TS_p[i]);
 
-            // Mise en place de la copie dans la cecllule
+            // Mise en place de la copie dans la cellule
             celluleSuivante->trajet = TrajetCopy;
             celluleSuivante->suivant = NULL;
 

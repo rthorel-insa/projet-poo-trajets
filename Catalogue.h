@@ -77,6 +77,12 @@ protected:
     bool ContientDestination(Trajet* trajet, char* destination) const;
     // Vérifie si une destination est présente dans les arrivées d'un trajet
 
+    void RechercheComplexeRecursive(char* depart, char* arrivee, int garde_fou, int profondeur) const;
+    // Méthode récursive pour la recherche complexe avec indentation selon la profondeur
+
+    bool CheminExiste(char* depart, char* arrivee, int garde_fou) const;
+    // Vérifie s'il existe un chemin entre depart et arrivee avec le garde-fou donné
+
     //----------------------------------------------------- Attributs protégés
     CelluleTrajet *ensembleTrajets;
     int nbTrajets;
