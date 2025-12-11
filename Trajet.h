@@ -59,20 +59,20 @@ public:
 
     // Constructeur par défaut permet de créer une liste d'objets
     Trajet() 
-        : name(nullptr), NbSousTrajets(0)
+        : name(NULL), NbSousTrajets(0)
     {}
 
     // Copy constructor for deep copy
     Trajet(const Trajet& other) : NbSousTrajets(other.NbSousTrajets)
     {
-        if (other.name != nullptr)
+        if (other.name != NULL)
         {
             name = new char[99];
             strcpy(name, other.name);
         }
         else
         {
-            name = nullptr;
+            name = NULL;
         }
     }
 

@@ -60,7 +60,7 @@ public:
 
 
     //-------------------------------------------- Constructeurs - destructeur
-    TrajetSimple(char *name_p, int nbSousTrajets_p ,char *depart_p, char *arrivee_p, char *moyen_p) : Trajet(name_p, nbSousTrajets_p)
+    TrajetSimple(char *name_p, int nbSousTrajets_p ,char *depart_p, char *arrivee_p, char *moyen_p) : Trajet(name_p, nbSousTrajets_p), ListeArrivees(NULL)
     // Mode d'emploi :
     //
     // Contrat :
@@ -75,40 +75,40 @@ public:
     }
 
     TrajetSimple() 
-        : depart(nullptr), arrivee(nullptr), moyen(nullptr)
+        : depart(NULL), arrivee(NULL), moyen(NULL), ListeArrivees(NULL)
     {}
 
     // Copy constructor for deep copy
-    TrajetSimple(const TrajetSimple& other) : Trajet(other)
+    TrajetSimple(const TrajetSimple& other) : Trajet(other), ListeArrivees(NULL)
     {
-        if (other.depart != nullptr)
+        if (other.depart != NULL)
         {
             depart = new char[99];
             strcpy(depart, other.depart);
         }
         else
         {
-            depart = nullptr;
+            depart = NULL;
         }
         
-        if (other.arrivee != nullptr)
+        if (other.arrivee != NULL)
         {
             arrivee = new char[99];
             strcpy(arrivee, other.arrivee);
         }
         else
         {
-            arrivee = nullptr;
+            arrivee = NULL;
         }
         
-        if (other.moyen != nullptr)
+        if (other.moyen != NULL)
         {
             moyen = new char[99];
             strcpy(moyen, other.moyen);
         }
         else
         {
-            moyen = nullptr;
+            moyen = NULL;
         }
     }
 
@@ -118,52 +118,52 @@ public:
         if (this != &other)
         {
             // Free existing memory
-            if (depart != nullptr) delete[] depart;
-            if (arrivee != nullptr) delete[] arrivee;
-            if (moyen != nullptr) delete[] moyen;
+            if (depart != NULL) delete[] depart;
+            if (arrivee != NULL) delete[] arrivee;
+            if (moyen != NULL) delete[] moyen;
             
             // Copy base class
-            if (name != nullptr) delete[] name;
-            if (other.name != nullptr)
+            if (name != NULL) delete[] name;
+            if (other.name != NULL)
             {
                 name = new char[99];
                 strcpy(name, other.name);
             }
             else
             {
-                name = nullptr;
+                name = NULL;
             }
             NbSousTrajets = other.NbSousTrajets;
             
             // Deep copy members
-            if (other.depart != nullptr)
+            if (other.depart != NULL)
             {
                 depart = new char[99];
                 strcpy(depart, other.depart);
             }
             else
             {
-                depart = nullptr;
+                depart = NULL;
             }
             
-            if (other.arrivee != nullptr)
+            if (other.arrivee != NULL)
             {
                 arrivee = new char[99];
                 strcpy(arrivee, other.arrivee);
             }
             else
             {
-                arrivee = nullptr;
+                arrivee = NULL;
             }
             
-            if (other.moyen != nullptr)
+            if (other.moyen != NULL)
             {
                 moyen = new char[99];
                 strcpy(moyen, other.moyen);
             }
             else
             {
-                moyen = nullptr;
+                moyen = NULL;
             }
         }
         return *this;

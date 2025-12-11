@@ -60,15 +60,15 @@ TrajetSimple::~TrajetSimple()
 #ifdef MAP
     cout << "Appel au destructeur de <TrajetSimple>" << endl;
 #endif
-    if (depart != nullptr)
+    if (depart != NULL)
     {
         delete[] depart;
     }
-    if (arrivee != nullptr)
+    if (arrivee != NULL)
     {
         delete[] arrivee;
     }
-    if (moyen != nullptr)
+    if (moyen != NULL)
     {
         delete[] moyen;
     }
