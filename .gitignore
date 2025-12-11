@@ -6,5 +6,9 @@
 *.exe
 *.pdb
 
+# Ignore executables
+trajets
+catalogue
+
 # Ignore VS Code settings
 .vscode/
