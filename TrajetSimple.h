@@ -45,12 +45,14 @@ public:
     // Mode d'emploi : Affiche le trajet sous la forme "nom = de départ à arrivée en moyen"
     // Contrat : Aucun
 
-
     //-------------------------------------------- Constructeurs - destructeur
-    TrajetSimple(char *name_p, int nbSousTrajets_p ,char *depart_p, char *arrivee_p, char *moyen_p) : Trajet(name_p, nbSousTrajets_p), listeArrivees(NULL)
+    TrajetSimple(char *name_p, int nbSousTrajets_p, char *depart_p, char *arrivee_p, char *moyen_p) : Trajet(name_p, nbSousTrajets_p), listeArrivees(NULL)
     // Mode d'emploi : Construit un trajet simple avec départ, arrivée et moyen spécifiés
     // Contrat : Tous les pointeurs doivent être valides
     {
+#ifdef MAP
+        cout << "Appel au constructeur de <TrajetSimple>" << endl;
+#endif
         depart = new char[99];
         strcpy(depart, depart_p);
         arrivee = new char[99];
@@ -59,13 +61,20 @@ public:
         strcpy(moyen, moyen_p);
     }
 
-    TrajetSimple() 
+    TrajetSimple()
         : depart(NULL), arrivee(NULL), moyen(NULL), listeArrivees(NULL)
-    {}
+    {
+#ifdef MAP
+        cout << "Appel au constructeur par défaut de <TrajetSimple>" << endl;
+#endif
+    }
 
     // Copy constructor for deep copy
-    TrajetSimple(const TrajetSimple& other) : Trajet(other), listeArrivees(NULL)
+    TrajetSimple(const TrajetSimple &other) : Trajet(other), listeArrivees(NULL)
     {
+#ifdef MAP
+        cout << "Appel au constructeur de copie de <TrajetSimple>" << endl;
+#endif
         if (other.depart != NULL)
         {
             depart = new char[99];
@@ -75,7 +84,7 @@ public:
         {
             depart = NULL;
         }
-        
+
         if (other.arrivee != NULL)
         {
             arrivee = new char[99];
@@ -85,7 +94,7 @@ public:
         {
             arrivee = NULL;
         }
-        
+
         if (other.moyen != NULL)
         {
             moyen = new char[99];
@@ -110,7 +119,7 @@ protected:
     char *depart;
     char *arrivee;
     char *moyen;
-    char** listeArrivees;
+    char **listeArrivees;
 };
 
 //-------------------------------- Autres définitions dépendantes de <TrajetSimple>

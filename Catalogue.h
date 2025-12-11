@@ -45,11 +45,11 @@ public:
     // Mode d'emploi : Ajoute un trajet à la fin du catalogue
     // Contrat : Traj doit être un pointeur valide vers un objet Trajet alloué dynamiquement
 
-    void RechercheSimple(char * depart, char * arrivee) const;
+    void RechercheSimple(char *depart, char *arrivee) const;
     // Mode d'emploi : Recherche et affiche les trajets directs entre depart et arrivee
     // Contrat : depart et arrivee doivent être des pointeurs valides
 
-    void RechercheComplexe(char * depart, char * arrivee, int garde_fou = 3) const;
+    void RechercheComplexe(char *depart, char *arrivee, int garde_fou = 3) const;
     // Mode d'emploi : Recherche et affiche tous les trajets possibles avec escales
     //                 garde_fou limite le nombre maximum de trajets composés
     // Contrat : depart et arrivee doivent être des pointeurs valides, garde_fou > 0
@@ -60,11 +60,11 @@ public:
     // Mode d'emploi : Construit un catalogue vide
     // Contrat : Aucun
 
-    Catalogue(const Catalogue& other);
+    Catalogue(const Catalogue &other);
     // Mode d'emploi : Constructeur de copie, effectue une copie profonde de tous les trajets
     // Contrat : Aucun
 
-    Catalogue& operator=(const Catalogue& other);
+    Catalogue &operator=(const Catalogue &other);
     // Mode d'emploi : Opérateur d'affectation, effectue une copie profonde de tous les trajets
     // Contrat : Aucun
 
@@ -76,13 +76,13 @@ public:
 
 protected:
     //----------------------------------------------------- Méthodes protégées
-    bool ContientDestination(Trajet* trajet, char* destination) const;
+    bool ContientDestination(Trajet *trajet, char *destination) const;
     // Vérifie si une destination est présente dans les arrivées d'un trajet
 
-    void RechercheComplexeRecursive(char* depart, char* arrivee, int garde_fou, int profondeur) const;
+    void RechercheComplexeRecursive(char *depart, char *arrivee, int garde_fou, int profondeur) const;
     // Méthode récursive pour la recherche complexe avec indentation selon la profondeur
 
-    bool CheminExiste(char* depart, char* arrivee, int garde_fou) const;
+    bool CheminExiste(char *depart, char *arrivee, int garde_fou) const;
     // Vérifie s'il existe un chemin entre depart et arrivee avec le garde-fou donné
 
     //----------------------------------------------------- Attributs protégés

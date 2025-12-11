@@ -39,7 +39,7 @@ Trajet::~Trajet()
 
     if (name != NULL)
     {
-        delete [] name;
+        delete[] name;
     }
 } //----- Fin de ~Trajet
 

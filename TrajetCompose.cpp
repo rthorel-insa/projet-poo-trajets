@@ -45,14 +45,14 @@ void TrajetCompose::AfficheTrajet() const
 }
 //----- Fin de Méthode
 
-char* TrajetCompose::GetDepart() const
+char *TrajetCompose::GetDepart() const
 {
     if (ensembleTrajetsSimples != NULL)
     {
         CelluleTrajetSimple *courant = ensembleTrajetsSimples;
         return (courant->trajet)->GetDepart();
     }
-    return (char*)"Erreur : aucun départ disponible";
+    return (char *)"Erreur : aucun départ disponible";
 }
 
 char **TrajetCompose::GetArrivees()
@@ -69,7 +69,7 @@ char **TrajetCompose::GetArrivees()
 }
 
 //-------------------------------------------- Constructeurs - destructeur
-TrajetCompose::TrajetCompose(char* name_p, int nbSousTrajets_p, TrajetSimple *listeTrajetsSimple_p) : Trajet(name_p, nbSousTrajets_p)
+TrajetCompose::TrajetCompose(char *name_p, int nbSousTrajets_p, TrajetSimple *listeTrajetsSimple_p) : Trajet(name_p, nbSousTrajets_p)
 /* Algorithme:
     - Allocation de mémoire pour ListeArrivees
     - Creation de notre liste chainée de trajet simple
@@ -80,12 +80,11 @@ TrajetCompose::TrajetCompose(char* name_p, int nbSousTrajets_p, TrajetSimple *li
     cout << "Appel au constructeur de <TrajetCompose>" << endl;
 #endif
     // Allocations mémoire
-    listeArrivees = new char*[nbSousTrajets];
+    listeArrivees = new char *[nbSousTrajets];
     CelluleTrajetSimple *celluleActuelle = new CelluleTrajetSimple;
 
-
     // renommage de la liste en parametres pour qu'il soit plus court
-    TrajetSimple* l_TS_p = listeTrajetsSimple_p;
+    TrajetSimple *l_TS_p = listeTrajetsSimple_p;
 
     // Copie du premier élément avec le constructeur de copie
     TrajetSimple *trajetCopie = new TrajetSimple(*l_TS_p);
@@ -123,31 +122,31 @@ TrajetCompose::TrajetCompose(char* name_p, int nbSousTrajets_p, TrajetSimple *li
 
 } //----- Fin de TrajetCompose
 
-TrajetCompose::TrajetCompose(const TrajetCompose& other) : Trajet(other)
+TrajetCompose::TrajetCompose(const TrajetCompose &other) : Trajet(other)
 // Algorithme : Copie profonde de la liste chaînée de trajets simples
 {
 #ifdef MAP
     cout << "Appel au constructeur de copie de <TrajetCompose>" << endl;
 #endif
-    listeArrivees = new char*[nbSousTrajets];
-    
+    listeArrivees = new char *[nbSousTrajets];
+
     if (other.ensembleTrajetsSimples == NULL)
     {
         ensembleTrajetsSimples = NULL;
         return;
     }
-    
+
     // Copie du premier élément
     CelluleTrajetSimple *courantSource = other.ensembleTrajetsSimples;
     CelluleTrajetSimple *nouvelleCellule = new CelluleTrajetSimple;
     nouvelleCellule->trajet = new TrajetSimple(*(courantSource->trajet));
     nouvelleCellule->suivant = NULL;
     ensembleTrajetsSimples = nouvelleCellule;
-    
+
     // Copie des éléments suivants
     CelluleTrajetSimple *courantDestination = nouvelleCellule;
     courantSource = courantSource->suivant;
-    
+
     while (courantSource != NULL)
     {
         nouvelleCellule = new CelluleTrajetSimple;
@@ -159,9 +158,12 @@ TrajetCompose::TrajetCompose(const TrajetCompose& other) : Trajet(other)
     }
 } //----- Fin du constructeur de copie
 
-TrajetCompose& TrajetCompose::operator=(const TrajetCompose& other)
+TrajetCompose &TrajetCompose::operator=(const TrajetCompose &other)
 // Algorithme : Libère la mémoire existante puis copie profonde
 {
+#ifdef MAP
+    cout << "Appel à l'operator= de <TrajetCompose>" << endl;
+#endif
     if (this != &other)
     {
         // Libération de la mémoire existante
@@ -174,13 +176,13 @@ TrajetCompose& TrajetCompose::operator=(const TrajetCompose& other)
             delete courant;
             courant = suivant;
         }
-        
+
         // Copie de la classe de base
         Trajet::operator=(other);
-        
+
         // Allocation et copie des nouveaux éléments
-        listeArrivees = new char*[nbSousTrajets];
-        
+        listeArrivees = new char *[nbSousTrajets];
+
         if (other.ensembleTrajetsSimples == NULL)
         {
             ensembleTrajetsSimples = NULL;
@@ -193,11 +195,11 @@ TrajetCompose& TrajetCompose::operator=(const TrajetCompose& other)
             nouvelleCellule->trajet = new TrajetSimple(*(courantSource->trajet));
             nouvelleCellule->suivant = NULL;
             ensembleTrajetsSimples = nouvelleCellule;
-            
+
             // Copie des éléments suivants
             CelluleTrajetSimple *courantDestination = nouvelleCellule;
             courantSource = courantSource->suivant;
-            
+
             while (courantSource != NULL)
             {
                 nouvelleCellule = new CelluleTrajetSimple;
@@ -212,7 +214,7 @@ TrajetCompose& TrajetCompose::operator=(const TrajetCompose& other)
     return *this;
 } //----- Fin de operator=
 
-TrajetCompose::~TrajetCompose()                 
+TrajetCompose::~TrajetCompose()
 // Algorithme :
 //
 {

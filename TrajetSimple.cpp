@@ -49,7 +49,6 @@ void TrajetSimple::AfficheTrajet() const
     cout << name << " = de " << depart << " à " << arrivee << " en " << moyen << endl;
 }
 
-
 //-------------------------------------------- Constructeurs - destructeur
 // Constructeur inline dans le .h donc on doit pas le redéfinir dans le .cpp
 

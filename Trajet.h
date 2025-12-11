@@ -54,8 +54,11 @@ public:
 
     //-------------------------------------------- Constructeurs - destructeur
 
-    Trajet(char *name_p, int nbSousTrajets_p) : nbSousTrajets (nbSousTrajets_p)
+    Trajet(char *name_p, int nbSousTrajets_p) : nbSousTrajets(nbSousTrajets_p)
     {
+#ifdef MAP
+        cout << "Appel au constructeur de <Trajet>" << endl;
+#endif
         name = new char[99];
         strcpy(name, name_p);
     }
@@ -63,13 +66,20 @@ public:
     // Contrat : name_p doit être un pointeur valide, nbSousTrajets_p doit être > 0
 
     // Constructeur par défaut permet de créer une liste d'objets
-    Trajet() 
+    Trajet()
         : name(NULL), nbSousTrajets(0)
-    {}
+    {
+#ifdef MAP
+        cout << "Appel au constructeur par défaut de <Trajet>" << endl;
+#endif
+    }
 
     // Copy constructor for deep copy
-    Trajet(const Trajet& other) : nbSousTrajets(other.nbSousTrajets)
+    Trajet(const Trajet &other) : nbSousTrajets(other.nbSousTrajets)
     {
+#ifdef MAP
+        cout << "Appel au constructeur de copie de <Trajet>" << endl;
+#endif
         if (other.name != NULL)
         {
             name = new char[99];
@@ -82,8 +92,11 @@ public:
     }
 
     // Assignment operator for deep copy
-    Trajet& operator=(const Trajet& other)
+    Trajet &operator=(const Trajet &other)
     {
+#ifdef MAP
+        cout << "Appel à l'operator= de <Trajet>" << endl;
+#endif
         if (this != &other)
         {
             // Free existing memory
@@ -91,7 +104,7 @@ public:
             {
                 delete[] name;
             }
-            
+
             // Deep copy
             if (other.name != NULL)
             {

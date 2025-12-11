@@ -66,14 +66,14 @@ void Catalogue::AfficherCatalogue() const
     }
 }
 
-void Catalogue::RechercheSimple(char* depart, char* arrivee) const
+void Catalogue::RechercheSimple(char *depart, char *arrivee) const
 {
     cout << "Voici les trajets correspondant à votre recherche simple" << endl;
     bool trouve = false;
     CelluleTrajet *courant = ensembleTrajets;
     while (courant != NULL)
     {
-        char * departTrajet = courant->trajet->GetDepart();
+        char *departTrajet = courant->trajet->GetDepart();
         if (strcmp(depart, departTrajet) == 0)
         {
             if (ContientDestination(courant->trajet, arrivee))
@@ -90,13 +90,13 @@ void Catalogue::RechercheSimple(char* depart, char* arrivee) const
     }
 }
 
-void Catalogue::RechercheComplexe(char* depart, char* arrivee, int garde_fou) const
+void Catalogue::RechercheComplexe(char *depart, char *arrivee, int garde_fou) const
 {
     cout << "Voici les trajets correspondant à votre recherche complexe de " << depart << " à " << arrivee << endl;
     RechercheComplexeRecursive(depart, arrivee, garde_fou, 0);
 }
 
-void Catalogue::RechercheComplexeRecursive(char* depart, char* arrivee, int garde_fou, int profondeur) const
+void Catalogue::RechercheComplexeRecursive(char *depart, char *arrivee, int garde_fou, int profondeur) const
 {
     // Cas de base: limite de profondeur atteinte
     if (garde_fou == 0)
@@ -104,11 +104,11 @@ void Catalogue::RechercheComplexeRecursive(char* depart, char* arrivee, int gard
         return;
     }
 
-    CelluleTrajet* courant = ensembleTrajets;
+    CelluleTrajet *courant = ensembleTrajets;
     while (courant != NULL)
     {
-        char* departTrajet = courant->trajet->GetDepart();
-        
+        char *departTrajet = courant->trajet->GetDepart();
+
         // Vérifier si ce trajet part du bon endroit
         if (strcmp(departTrajet, depart) == 0)
         {
@@ -125,9 +125,9 @@ void Catalogue::RechercheComplexeRecursive(char* depart, char* arrivee, int gard
             else
             {
                 // Sinon, continuer récursivement depuis la dernière arrivée
-                char** listeArrivees = courant->trajet->GetArrivees();
+                char **listeArrivees = courant->trajet->GetArrivees();
                 int nbSousTrajets = courant->trajet->GetNbTrajets();
-                char* derniereArrivee = listeArrivees[nbSousTrajets - 1];
+                char *derniereArrivee = listeArrivees[nbSousTrajets - 1];
 
                 // Essayer de continuer depuis cette arrivée
                 // On vérifie d'abord s'il existe un chemin vers la destination
@@ -139,13 +139,13 @@ void Catalogue::RechercheComplexeRecursive(char* depart, char* arrivee, int gard
                         cout << "  ";
                     }
                     courant->trajet->AfficheTrajet();
-                    
+
                     // Appel récursif
                     RechercheComplexeRecursive(derniereArrivee, arrivee, garde_fou - 1, profondeur + 1);
                 }
             }
         }
-        
+
         courant = courant->suivant;
     }
 }
@@ -162,57 +162,57 @@ Catalogue::Catalogue()
     ensembleTrajets = NULL;
 } //----- Fin de Catalogue
 
-Catalogue::Catalogue(const Catalogue& other)
+Catalogue::Catalogue(const Catalogue &other)
 // Algorithme : Copie profonde de la liste chaînée de trajets
 {
 #ifdef MAP
     cout << "Appel au constructeur de copie de <Catalogue>" << endl;
 #endif
     nbTrajets = other.nbTrajets;
-    
+
     if (other.ensembleTrajets == NULL)
     {
         ensembleTrajets = NULL;
         return;
     }
-    
+
     // Copie du premier élément
     CelluleTrajet *courantSource = other.ensembleTrajets;
     CelluleTrajet *nouvelleCellule = new CelluleTrajet;
-    
+
     // Déterminer le type de trajet et copier en conséquence
-    TrajetSimple* ts = dynamic_cast<TrajetSimple*>(courantSource->trajet);
+    TrajetSimple *ts = dynamic_cast<TrajetSimple *>(courantSource->trajet);
     if (ts != NULL)
     {
         nouvelleCellule->trajet = new TrajetSimple(*ts);
     }
     else
     {
-        TrajetCompose* tc = dynamic_cast<TrajetCompose*>(courantSource->trajet);
+        TrajetCompose *tc = dynamic_cast<TrajetCompose *>(courantSource->trajet);
         nouvelleCellule->trajet = new TrajetCompose(*tc);
     }
     nouvelleCellule->suivant = NULL;
     ensembleTrajets = nouvelleCellule;
-    
+
     // Copie des éléments suivants
     CelluleTrajet *courantDestination = nouvelleCellule;
     courantSource = courantSource->suivant;
-    
+
     while (courantSource != NULL)
     {
         nouvelleCellule = new CelluleTrajet;
-        
-        TrajetSimple* ts = dynamic_cast<TrajetSimple*>(courantSource->trajet);
+
+        TrajetSimple *ts = dynamic_cast<TrajetSimple *>(courantSource->trajet);
         if (ts != NULL)
         {
             nouvelleCellule->trajet = new TrajetSimple(*ts);
         }
         else
         {
-            TrajetCompose* tc = dynamic_cast<TrajetCompose*>(courantSource->trajet);
+            TrajetCompose *tc = dynamic_cast<TrajetCompose *>(courantSource->trajet);
             nouvelleCellule->trajet = new TrajetCompose(*tc);
         }
-        
+
         nouvelleCellule->suivant = NULL;
         courantDestination->suivant = nouvelleCellule;
         courantDestination = nouvelleCellule;
@@ -220,9 +220,12 @@ Catalogue::Catalogue(const Catalogue& other)
     }
 } //----- Fin du constructeur de copie
 
-Catalogue& Catalogue::operator=(const Catalogue& other)
+Catalogue &Catalogue::operator=(const Catalogue &other)
 // Algorithme : Libère la mémoire existante puis copie profonde
 {
+#ifdef MAP
+    cout << "Appel à l'operator= de <Catalogue>" << endl;
+#endif
     if (this != &other)
     {
         // Libération de la mémoire existante
@@ -234,10 +237,10 @@ Catalogue& Catalogue::operator=(const Catalogue& other)
             delete courant;
             courant = suivant;
         }
-        
+
         // Copie des attributs simples
         nbTrajets = other.nbTrajets;
-        
+
         if (other.ensembleTrajets == NULL)
         {
             ensembleTrajets = NULL;
@@ -247,39 +250,39 @@ Catalogue& Catalogue::operator=(const Catalogue& other)
             // Copie du premier élément
             CelluleTrajet *courantSource = other.ensembleTrajets;
             CelluleTrajet *nouvelleCellule = new CelluleTrajet;
-            
-            TrajetSimple* ts = dynamic_cast<TrajetSimple*>(courantSource->trajet);
+
+            TrajetSimple *ts = dynamic_cast<TrajetSimple *>(courantSource->trajet);
             if (ts != NULL)
             {
                 nouvelleCellule->trajet = new TrajetSimple(*ts);
             }
             else
             {
-                TrajetCompose* tc = dynamic_cast<TrajetCompose*>(courantSource->trajet);
+                TrajetCompose *tc = dynamic_cast<TrajetCompose *>(courantSource->trajet);
                 nouvelleCellule->trajet = new TrajetCompose(*tc);
             }
             nouvelleCellule->suivant = NULL;
             ensembleTrajets = nouvelleCellule;
-            
+
             // Copie des éléments suivants
             CelluleTrajet *courantDestination = nouvelleCellule;
             courantSource = courantSource->suivant;
-            
+
             while (courantSource != NULL)
             {
                 nouvelleCellule = new CelluleTrajet;
-                
-                TrajetSimple* ts = dynamic_cast<TrajetSimple*>(courantSource->trajet);
+
+                TrajetSimple *ts = dynamic_cast<TrajetSimple *>(courantSource->trajet);
                 if (ts != NULL)
                 {
                     nouvelleCellule->trajet = new TrajetSimple(*ts);
                 }
                 else
                 {
-                    TrajetCompose* tc = dynamic_cast<TrajetCompose*>(courantSource->trajet);
+                    TrajetCompose *tc = dynamic_cast<TrajetCompose *>(courantSource->trajet);
                     nouvelleCellule->trajet = new TrajetCompose(*tc);
                 }
-                
+
                 nouvelleCellule->suivant = NULL;
                 courantDestination->suivant = nouvelleCellule;
                 courantDestination = nouvelleCellule;
@@ -311,13 +314,13 @@ Catalogue::~Catalogue()
 //------------------------------------------------------------------ PRIVE
 
 //----------------------------------------------------- Méthodes protégées
-bool Catalogue::ContientDestination(Trajet* trajet, char* destination) const
+bool Catalogue::ContientDestination(Trajet *trajet, char *destination) const
 // Algorithme : Parcourt toutes les arrivées du trajet pour vérifier
 // si la destination recherchée s'y trouve
 {
-    char** arrivees = trajet->GetArrivees();
+    char **arrivees = trajet->GetArrivees();
     int nbTrajets = trajet->GetNbTrajets();
-    
+
     for (int i = 0; i < nbTrajets; i++)
     {
         if (strcmp(arrivees[i], destination) == 0)
@@ -328,15 +331,15 @@ bool Catalogue::ContientDestination(Trajet* trajet, char* destination) const
     return false;
 }
 
-bool Catalogue::CheminExiste(char* depart, char* arrivee, int garde_fou) const
+bool Catalogue::CheminExiste(char *depart, char *arrivee, int garde_fou) const
 // Algorithme : Vérifie récursivement s'il existe un chemin de depart à arrivee
 {
     if (garde_fou == 0)
     {
         return false;
     }
-    
-    CelluleTrajet* courant = ensembleTrajets;
+
+    CelluleTrajet *courant = ensembleTrajets;
     while (courant != NULL)
     {
         if (strcmp(courant->trajet->GetDepart(), depart) == 0)
@@ -346,12 +349,12 @@ bool Catalogue::CheminExiste(char* depart, char* arrivee, int garde_fou) const
             {
                 return true;
             }
-            
+
             // Sinon, vérifier récursivement depuis la dernière arrivée
-            char** listeArrivees = courant->trajet->GetArrivees();
+            char **listeArrivees = courant->trajet->GetArrivees();
             int nbSousTrajets = courant->trajet->GetNbTrajets();
-            char* derniereArrivee = listeArrivees[nbSousTrajets - 1];
-            
+            char *derniereArrivee = listeArrivees[nbSousTrajets - 1];
+
             if (CheminExiste(derniereArrivee, arrivee, garde_fou - 1))
             {
                 return true;
@@ -359,6 +362,6 @@ bool Catalogue::CheminExiste(char* depart, char* arrivee, int garde_fou) const
         }
         courant = courant->suivant;
     }
-    
+
     return false;
 }
