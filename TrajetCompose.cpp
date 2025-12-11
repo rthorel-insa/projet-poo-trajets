@@ -1,9 +1,9 @@
 /*************************************************************************
                            TrajetCompose  -  description
                              -------------------
-    début                : $DATE$
-    copyright            : (C) $YEAR$ par $AUTHOR$
-    e-mail               : $EMAIL$
+    début                : 12/12/2025
+    copyright            : (C) 2025 par THOREL Romain et HAUSERMANN-PERNET Tristan
+    e-mail               : romain.thorel@insa-lyon.fr et tristan.hausermann-pernet@insa-lyon.fr
 *************************************************************************/
 
 //---------- Réalisation de la classe <TrajetCompose> (fichier TrajetCompose.cpp) ------------
@@ -25,13 +25,13 @@ using namespace std;
 //----------------------------------------------------------------- PUBLIC
 
 //----------------------------------------------------- Méthodes publiques
-// type TrajetCompose::Méthode ( liste des paramètres )
 void TrajetCompose::AfficheTrajet() const
-// Algorithme :
-//
+// Algorithme : Parcourt la liste chaînée et affiche chaque sous-trajet
 {
     CelluleTrajetSimple *courant = ensembleTrajetsSimples;
     cout << name << " = ";
+
+    // Affichage de chaque segment du trajet composé
     while (courant != NULL)
     {
         cout << " de " << (courant->trajet)->GetDepart() << " à " << (courant->trajet)->GetArrivees()[0] << " en " << (courant->trajet)->GetMoyen();
@@ -71,32 +71,32 @@ char **TrajetCompose::GetArrivees()
 //-------------------------------------------- Constructeurs - destructeur
 TrajetCompose::TrajetCompose(char *name_p, int nbSousTrajets_p, TrajetSimple *listeTrajetsSimple_p) : Trajet(name_p, nbSousTrajets_p)
 /* Algorithme:
-    - Allocation de mémoire pour ListeArrivees
-    - Creation de notre liste chainée de trajet simple
-        - Pour cela nous prenons la liste mise en paramètres et nous copions chaque objet dans notre nouvelle liste
+    - Allocation de mémoire pour le tableau des arrivées
+    - Création d'une liste chaînée de trajets simples par copie profonde
+    - Validation de la cohérence : arrivée[i] = départ[i+1]
 */
 {
 #ifdef MAP
     cout << "Appel au constructeur de <TrajetCompose>" << endl;
 #endif
-    // Allocations mémoire
+    // Allocation du tableau pour stocker toutes les arrivées
     listeArrivees = new char *[nbSousTrajets];
     CelluleTrajetSimple *celluleActuelle = new CelluleTrajetSimple;
 
-    // renommage de la liste en parametres pour qu'il soit plus court
     TrajetSimple *l_TS_p = listeTrajetsSimple_p;
 
-    // Copie du premier élément avec le constructeur de copie
+    // Copie du premier élément avec le constructeur de copie (copie profonde)
     TrajetSimple *trajetCopie = new TrajetSimple(*l_TS_p);
 
-    // Mise en place de la liste chainée
+    // Initialisation de la liste chaînée
     celluleActuelle->trajet = trajetCopie;
     celluleActuelle->suivant = NULL;
     ensembleTrajetsSimples = celluleActuelle;
 
+    // Copie des éléments suivants avec validation de cohérence
     for (int i = 1; i < nbSousTrajets; i++)
     {
-        // On vérifie que le trajet composé est cohérent
+        // VALIDATION : l'arrivée du trajet précédent doit être le départ du suivant
         if (strcmp(*(celluleActuelle->trajet->GetArrivees()), l_TS_p[i].GetDepart()) == 0)
         {
             // Création d'une nouvelle cellule

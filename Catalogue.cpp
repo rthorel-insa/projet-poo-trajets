@@ -1,9 +1,9 @@
 /*************************************************************************
-                           Trajet  -  description
+                           Catalogue  -  description
                              -------------------
-    début                : $DATE$
-    copyright            : (C) $YEAR$ par $AUTHOR$
-    e-mail               : $EMAIL$
+    début                : 12/12/2025
+    copyright            : (C) 2025 par THOREL Romain et HAUSERMANN-PERNET Tristan
+    e-mail               : romain.thorel@insa-lyon.fr et tristan.hausermann-pernet@insa-lyon.fr
 *************************************************************************/
 
 //---------- Réalisation de la classe <Trajet> (fichier Trajet.cpp) ------------
@@ -26,21 +26,20 @@ using namespace std;
 //----------------------------------------------------------------- PUBLIC
 
 //----------------------------------------------------- Méthodes publiques
-// type Trajet::Méthode ( liste des paramètres )
 void Catalogue::AjouterTrajet(Trajet *Traj)
-// Algorithme :
-//
+// Algorithme : Ajoute un trajet à la fin de la liste chaînée
 {
     nbTrajets++;
     CelluleTrajet *nouveau = new CelluleTrajet;
     nouveau->trajet = Traj;
     nouveau->suivant = NULL;
-    // 1er trajet de la liste
+
+    // Si c'est le premier trajet, initialiser la liste
     if (ensembleTrajets == NULL)
     {
         ensembleTrajets = nouveau;
     }
-    // Trajet quelconque
+    // Sinon, parcourir jusqu'à la fin et ajouter
     else
     {
         CelluleTrajet *courant = ensembleTrajets;
@@ -67,13 +66,18 @@ void Catalogue::AfficherCatalogue() const
 }
 
 void Catalogue::RechercheSimple(char *depart, char *arrivee) const
+// Algorithme : Parcourt le catalogue et affiche les trajets dont le départ et l'arrivée correspondent
 {
     cout << "Voici les trajets correspondant à votre recherche simple" << endl;
     bool trouve = false;
     CelluleTrajet *courant = ensembleTrajets;
+
+    // Parcours de tous les trajets du catalogue
     while (courant != NULL)
     {
         char *departTrajet = courant->trajet->GetDepart();
+
+        // Vérifier si le départ correspond
         if (strcmp(depart, departTrajet) == 0)
         {
             if (ContientDestination(courant->trajet, arrivee))
@@ -91,14 +95,18 @@ void Catalogue::RechercheSimple(char *depart, char *arrivee) const
 }
 
 void Catalogue::RechercheComplexe(char *depart, char *arrivee, int garde_fou) const
+// Algorithme : Lance la recherche récursive pour trouver tous les chemins possibles avec escales
 {
     cout << "Voici les trajets correspondant à votre recherche complexe de " << depart << " à " << arrivee << endl;
     RechercheComplexeRecursive(depart, arrivee, garde_fou, 0);
 }
 
 void Catalogue::RechercheComplexeRecursive(char *depart, char *arrivee, int garde_fou, int profondeur) const
+// Algorithme : Recherche récursive avec backtracking
+//              - garde_fou : limite la profondeur de recherche (nombre max de trajets combinés)
+//              - profondeur : niveau actuel dans l'arbre de recherche (pour l'indentation)
 {
-    // Cas de base: limite de profondeur atteinte
+    // Cas de base: limite de profondeur atteinte (protection contre boucle infinie)
     if (garde_fou == 0)
     {
         return;
@@ -112,10 +120,10 @@ void Catalogue::RechercheComplexeRecursive(char *depart, char *arrivee, int gard
         // Vérifier si ce trajet part du bon endroit
         if (strcmp(departTrajet, depart) == 0)
         {
-            // Vérifier si la destination finale est dans ce trajet
+            // Vérifier si la destination finale est dans ce trajet (chemin direct)
             if (ContientDestination(courant->trajet, arrivee))
             {
-                // Trajet direct trouvé - afficher
+                // Trajet direct trouvé - afficher avec indentation
                 for (int i = 0; i < profondeur; i++)
                 {
                     cout << "  ";
@@ -124,13 +132,13 @@ void Catalogue::RechercheComplexeRecursive(char *depart, char *arrivee, int gard
             }
             else
             {
-                // Sinon, continuer récursivement depuis la dernière arrivée
+                // Continuer récursivement depuis la dernière arrivée du trajet actuel
                 char **listeArrivees = courant->trajet->GetArrivees();
                 int nbSousTrajets = courant->trajet->GetNbTrajets();
                 char *derniereArrivee = listeArrivees[nbSousTrajets - 1];
 
-                // Essayer de continuer depuis cette arrivée
-                // On vérifie d'abord s'il existe un chemin vers la destination
+                // Vérifier d'abord s'il existe un chemin depuis cette arrivée vers la destination
+                // (optimisation : évite d'afficher des chemins qui ne mènent nulle part)
                 if (CheminExiste(derniereArrivee, arrivee, garde_fou - 1))
                 {
                     // Afficher ce trajet car il fait partie d'un chemin valide
@@ -333,7 +341,9 @@ bool Catalogue::ContientDestination(Trajet *trajet, char *destination) const
 
 bool Catalogue::CheminExiste(char *depart, char *arrivee, int garde_fou) const
 // Algorithme : Vérifie récursivement s'il existe un chemin de depart à arrivee
+//              Utilisé pour optimiser RechercheComplexe (ne pas afficher de chemins incomplets)
 {
+    // Cas de base : limite atteinte
     if (garde_fou == 0)
     {
         return false;
