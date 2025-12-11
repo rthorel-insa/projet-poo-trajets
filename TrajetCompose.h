@@ -77,6 +77,4 @@ protected:
     char **listeArrivees;
 };
 
-//-------------------------------- Autres définitions dépendantes de <TrajetCompose>
-
 #endif // TrajetCompose_H

@@ -131,6 +131,4 @@ protected:
     char **listeArrivees;
 };
 
-//-------------------------------- Autres définitions dépendantes de <TrajetSimple>
-
 #endif // TrajetSimple_H

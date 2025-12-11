@@ -54,7 +54,6 @@ void TrajetSimple::AfficheTrajet() const
 } //----- Fin de AfficheTrajet
 
 //-------------------------------------------- Constructeurs - destructeur
-// Constructeur inline dans le .h donc on doit pas le redéfinir dans le .cpp
 
 TrajetSimple &TrajetSimple::operator=(const TrajetSimple &other)
 // Algorithme : Libère la mémoire existante puis copie profonde de depart, arrivee et moyen
