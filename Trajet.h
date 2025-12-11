@@ -62,6 +62,20 @@ public:
         : name(nullptr), NbSousTrajets(0)
     {}
 
+    // Copy constructor for deep copy
+    Trajet(const Trajet& other) : NbSousTrajets(other.NbSousTrajets)
+    {
+        if (other.name != nullptr)
+        {
+            name = new char[99];
+            strcpy(name, other.name);
+        }
+        else
+        {
+            name = nullptr;
+        }
+    }
+
     virtual ~Trajet();
     // Mode d'emploi :
     //

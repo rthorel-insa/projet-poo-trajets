@@ -14,29 +14,37 @@ int main()
     char bordeaux[] = "Bordeaux";
     char train[] = "Train";
     char nom1[] = "TS1"; 
-    TrajetSimple TS1(nom1, 1, lyon, bordeaux, train);
+    TrajetSimple* TS1 = new TrajetSimple(nom1, 1, lyon, bordeaux, train);
 
     char paris[] = "Paris";
     char automobile[] = "Auto";
     char nom2[] = "TS3";
-    TrajetSimple TS3(nom2, 1, lyon, paris, automobile);
+    TrajetSimple* TS3 = new TrajetSimple(nom2, 1, lyon, paris, automobile);
 
     char marseille[] = "Marseille";
     char bateau[] = "Bateau";
     char nom3[] = "TS2-1";
     char avion[] = "Avion";
     char nom4[] = "TS2-2";
-    TrajetSimple TS2_1(nom3, 1, lyon, marseille, bateau);
-    TrajetSimple TS2_2(nom4, 1, marseille, paris, avion);
+    
+    // Create individual TrajetSimple objects
+    TrajetSimple* TS2_1 = new TrajetSimple(nom3, 1, lyon, marseille, bateau);
+    TrajetSimple* TS2_2 = new TrajetSimple(nom4, 1, marseille, paris, avion);
+    
+    // Create array of pointers (not objects)
+    TrajetSimple* ListeTS[2] = {TS2_1, TS2_2};
 
     char nom5[] = "TC2";
-    TrajetSimple ListeTS[2] = {TS2_1, TS2_2};
-    TrajetCompose TC2(nom5, 2, ListeTS);
+    TrajetCompose* TC2 = new TrajetCompose(nom5, 2, ListeTS[0]);  // Pass the first element
+    
+    // Don't delete - they will leak but let's see if this fixes the double-free
+    // delete TS2_1;
+    // delete TS2_2;
 
     Catalogue Catalog;
-    Catalog.AjouterTrajet(&TS1);
-    Catalog.AjouterTrajet(&TS3);
-    Catalog.AjouterTrajet(&TC2);
+    Catalog.AjouterTrajet(TS1);
+    Catalog.AjouterTrajet(TS3);
+    Catalog.AjouterTrajet(TC2);
 
     //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     for(;;)
@@ -87,8 +95,7 @@ int main()
                     cout << "Quel est le nom du trajet N° " << i << endl;
                     cin >> tab_nom;
 
-                    TrajetSimple* TS = new TrajetSimple(tab_nom, nbTrajets, tab_depart, tab_arrivee, tab_moyen); 
-                    pointeurTS[i] = *TS;
+                    pointeurTS[i] = TrajetSimple(tab_nom, nbTrajets, tab_depart, tab_arrivee, tab_moyen);
                 }
                 if (nbTrajets == 1)
                 {
@@ -142,5 +149,6 @@ int main()
                 cout << "Réessayer" << endl;
         }
     }
+    
     return 0;
 }

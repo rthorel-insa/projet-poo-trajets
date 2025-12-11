@@ -74,8 +74,8 @@ public:
 
 protected:
     //----------------------------------------------------- Méthodes protégées
-    int RechercheRecursive(char* depart, char* arrivee, int garde_fou) const;
-    // Est inclus dans la recherche complexe
+    bool ContientDestination(Trajet* trajet, char* destination) const;
+    // Vérifie si une destination est présente dans les arrivées d'un trajet
 
     //----------------------------------------------------- Attributs protégés
     CelluleTrajet *ensembleTrajets;

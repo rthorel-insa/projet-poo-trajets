@@ -37,7 +37,10 @@ Trajet::~Trajet()
     cout << "Appel au destructeur de <Trajet>" << endl;
 #endif
 
-    delete [] name;
+    if (name != nullptr)
+    {
+        delete [] name;
+    }
 } //----- Fin de ~Trajet
 
 //------------------------------------------------------------------ PRIVE

@@ -74,16 +74,9 @@ void Catalogue::RechercheSimple(char* depart, char* arrivee) const
         char * DepartTrajet = courant->trajet->GetDepart();
         if (strcmp(depart, DepartTrajet) == 0)
         {
-            char** ArriveesTrajet = courant->trajet->GetArrivees();
-            int i = 0;
-            while (i < courant->trajet->GetNbTrajets())
+            if (ContientDestination(courant->trajet, arrivee))
             {
-                if (strcmp(*(i+ArriveesTrajet), arrivee) == 0) // *(i+ArriveesTrajet) = ArriveesTrajet[i]
-                {
-                    cout << "(" << courant->trajet->GetName() << ")" << endl;
-                    break;
-                }
-                i++;
+                cout << "(" << courant->trajet->GetName() << ")" << endl;
             }
         }
         courant = courant->suivant;
@@ -92,38 +85,44 @@ void Catalogue::RechercheSimple(char* depart, char* arrivee) const
 
 void Catalogue::RechercheComplexe(char* depart, char* arrivee, int garde_fou) const
 {
+    // Cas de base: destination atteinte ou limite de profondeur
+    if (strcmp(depart, arrivee) == 0)
+    {
+        return;
+    }
+    
+    if (garde_fou == 0)
+    {
+        return;
+    }
+
     CelluleTrajet* courant = ensembleTrajets;
     while (courant != NULL)
     {
-        char* DepartTrajet = courant->trajet->GetDepart();
-        if (strcmp(DepartTrajet, depart) == 0)
+        char* departTrajet = courant->trajet->GetDepart();
+        
+        // Vérifier si ce trajet part du bon endroit
+        if (strcmp(departTrajet, depart) == 0)
         {
-            char** ListeArrivees = courant->trajet->GetArrivees();
-            int NbSousTrajets = courant->trajet->GetNbTrajets();
-
-            // On regarde si l'arrivée n'est pas dans le même trajet
-            for (int i = 0; i < NbSousTrajets; i++)
+            // Vérifier si la destination finale est dans ce trajet
+            if (ContientDestination(courant->trajet, arrivee))
             {
-                if (strcmp(*(ListeArrivees + i),arrivee) == 0)
-                {
-                    cout << courant->trajet->GetName() << endl;
-                }
+                cout << courant->trajet->GetName() << endl;
+                return;
             }
 
-            char* NvArrivee = ListeArrivees[NbSousTrajets - 1];
+            // Sinon, continuer récursivement depuis la dernière arrivée
+            char** listeArrivees = courant->trajet->GetArrivees();
+            int nbSousTrajets = courant->trajet->GetNbTrajets();
+            char* derniereArrivee = listeArrivees[nbSousTrajets - 1];
 
-            // Si l'arrivée du trajet étudié n'est pas l'arrivée du trajet recherché
-            if (strcmp(NvArrivee, arrivee) != 0)
-            {
-                int nb = RechercheRecursive(NvArrivee, arrivee, garde_fou - 1);
-                
-                if (nb == 1)
-                {
-                    cout << courant->trajet->GetName() << endl;
-                }
-                    
-            }
+            // Appel récursif
+            RechercheComplexe(derniereArrivee, arrivee, garde_fou - 1);
+            
+            // Afficher ce trajet (s'affichera lors du retour de récursion)
+            cout << courant->trajet->GetName() << endl;
         }
+        
         courant = courant->suivant;
     }
 }
@@ -134,74 +133,46 @@ Catalogue::Catalogue()
 //
 {
 #ifdef MAP
-    cout << "Appel au constructeur de <Trajet>" << endl;
+    cout << "Appel au constructeur de <Catalogue>" << endl;
 #endif
     nbTrajets = 0;
     ensembleTrajets = NULL;
-} //----- Fin de Trajet
+} //----- Fin de Catalogue
 
 Catalogue::~Catalogue()
 // Algorithme :
 //
 {
 #ifdef MAP
-    cout << "Appel au destructeur de <Trajet>" << endl;
+    cout << "Appel au destructeur de <Catalogue>" << endl;
 #endif
     CelluleTrajet *courant = ensembleTrajets;
     while (courant != NULL)
     {
         CelluleTrajet *suivant = courant->suivant;
+        delete courant->trajet;
         delete courant;
         courant = suivant;
     }
     ensembleTrajets = NULL;
-} //----- Fin de ~Trajet
+} //----- Fin de ~Catalogue
 
 //------------------------------------------------------------------ PRIVE
 
 //----------------------------------------------------- Méthodes protégées
-int Catalogue::RechercheRecursive(char* depart, char* arrivee, int garde_fou) const
+bool Catalogue::ContientDestination(Trajet* trajet, char* destination) const
+// Algorithme : Parcourt toutes les arrivées du trajet pour vérifier
+// si la destination recherchée s'y trouve
 {
-    if (strcmp(depart,arrivee) == 0)
+    char** arrivees = trajet->GetArrivees();
+    int nbTrajets = trajet->GetNbTrajets();
+    
+    for (int i = 0; i < nbTrajets; i++)
     {
-        return 1;
-    }
-    else if (garde_fou == 0)
-    {
-        return 0;
-    }
-    else
-    {
-        CelluleTrajet * courant_rec = ensembleTrajets;
-        while (courant_rec != NULL)
+        if (strcmp(arrivees[i], destination) == 0)
         {
-            char** ListeArrivees_rec = courant_rec->trajet->GetArrivees();
-            int NbSousTrajets_rec = courant_rec->trajet->GetNbTrajets();
-
-            char* DepartTrajet = courant_rec->trajet->GetDepart();
-            if (strcmp(DepartTrajet, depart) == 0)
-            {
-                // On parcourt le trajet afin de voir si l'arrivée recherchée est dans le trajet
-                for (int i = 0; i < NbSousTrajets_rec; i++)
-                {
-                    if (strcmp(*(ListeArrivees_rec + i),arrivee) == 0)
-                    {
-                        cout << courant_rec->trajet->GetName() << "<-";
-                        return 1;
-                    }
-                }
-
-                // Si on trouve pas nouvelle étape
-                char* NvArrivee = ListeArrivees_rec[NbSousTrajets_rec - 1];
-                int nb = RechercheRecursive(NvArrivee, arrivee, garde_fou - 1);
-                if (nb == 1)
-                {
-                    cout << courant_rec->trajet->GetName() << "<-";
-                    return 1;
-                }
-            }
-            courant_rec = courant_rec->suivant;
+            return true;
         }
-        return 0;
     }
+    return false;
 }
