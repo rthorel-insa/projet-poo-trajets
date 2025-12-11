@@ -87,8 +87,8 @@ TrajetCompose::TrajetCompose(char* name_p, int nbSousTrajets_p, TrajetSimple *li
     // renommage de la liste en parametres pour qu'il soit plus court
     TrajetSimple* l_TS_p = listeTrajetsSimple_p;
 
-    // Copie du premier élément
-    TrajetSimple *TrajetCopy = new TrajetSimple(l_TS_p->GetName(), 1, l_TS_p->GetDepart(), *l_TS_p->GetArrivees(), l_TS_p->GetMoyen());
+    // Copie du premier élément avec le constructeur de copie
+    TrajetSimple *TrajetCopy = new TrajetSimple(*l_TS_p);
 
     // Mise en place de la liste chainée
     celluleActuelle->trajet = TrajetCopy;
