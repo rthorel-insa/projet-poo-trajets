@@ -12,34 +12,9 @@ int main()
     // INITIALISATION DU CATALOGUE DE DÉPART AVEC DES EXEMPLES
     //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-    // Création de trajets simples pour les tests
-    char lyon[] = "Lyon";
-    char bordeaux[] = "Bordeaux";
-    char train[] = "Train";
-    TrajetSimple *TS1 = new TrajetSimple(1, lyon, bordeaux, train);
-
-    char paris[] = "Paris";
-    char automobile[] = "Auto";
-    TrajetSimple *TS3 = new TrajetSimple(1, lyon, paris, automobile);
-
-    // Création d'un trajet composé (Lyon -> Marseille -> Paris)
-    char marseille[] = "Marseille";
-    char bateau[] = "Bateau";
-    char avion[] = "Avion";
-
-    // Tableau d'objets TrajetSimple initialisés directement
-    TrajetSimple ListeTS[2] = {
-        TrajetSimple(1, lyon, marseille, bateau),
-        TrajetSimple(1, marseille, paris, avion)};
-
-    TrajetCompose *TC2 = new TrajetCompose(2, ListeTS);
-
     // Création du catalogue et ajout des trajets initiaux
     Catalogue Catalog;
-    Catalog.AjouterTrajet(TS1);
-    Catalog.AjouterTrajet(TS3);
-    Catalog.AjouterTrajet(TC2);
-
+    Catalog.ReconstruireCatalogue();
     //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     // BOUCLE PRINCIPALE - MENU INTERACTIF
     //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
