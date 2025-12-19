@@ -15,6 +15,10 @@ using namespace std;
 #include <iostream>
 #include <cstring>
 #include <fstream>
+#include <string>
+#include <vector>
+#include <sstream>
+#include <cstdlib>
 
 //------------------------------------------------------ Include personnel
 #include "Trajet.h"
@@ -176,20 +180,20 @@ void Catalogue::RechercheComplexeRecursive(char *depart, char *arrivee, int gard
 } //----- Fin de RechercheComplexeRecursive
 
 void Catalogue::SauvegardeSansCritere() const
-// Algorithme : 
+// Algorithme :
 {
     fstream file;
-    file.open('catalogue.csv', out | app);
-    
+    file.open("catalogue.csv", ios::out | ios::app);
+
     CelluleTrajet *courant = ensembleTrajets;
     while (courant != NULL)
     {
-        Trajet* trajetCourant = courant->trajet;
+        Trajet *trajetCourant = courant->trajet;
         int nbSousTrajets = trajetCourant->GetNbTrajets();
         file << nbSousTrajets << ";";
         file << trajetCourant->GetDepart() << ";";
-        char** listeArrivees = trajetCourant->GetArrivees();
-        for (int i = 0; i < nbSousTrajets+1; ++i)
+        char **listeArrivees = trajetCourant->GetArrivees();
+        for (int i = 0; i < nbSousTrajets + 1; ++i)
         {
             file << listeArrivees[i] << ";";
         }
@@ -199,18 +203,18 @@ void Catalogue::SauvegardeSansCritere() const
     file.close();
 } //----- Fin de SauvegardeSansCritere
 
-void Catalogue::ReconstruireCatalogue(string nom_catalogue) 
-// Algorithme : 
+void Catalogue::ReconstruireCatalogue(char *nom_catalogue)
+// Algorithme :
 {
     fstream file;
-    file.open(nom_catalogue, in);
+    file.open(nom_catalogue, ios::in);
 
     CelluleTrajet *courant = ensembleTrajets;
     while (courant != NULL)
     {
         courant->suivant;
     }
-    
+
     vector<string> row;
     string line, word, temp;
 
@@ -222,17 +226,20 @@ void Catalogue::ReconstruireCatalogue(string nom_catalogue)
 
         stringstream s(line);
 
-        while (getline(s,word, ';'))
+        while (getline(s, word, ';'))
         {
             row.push_back(word);
         }
 
-        int nbSousTrajets = row[0];
+        int nbSousTrajets = atoi(row[0].c_str());
         if (nbSousTrajets > 1)
         {
-            TrajetSimple* pointeurTS = new TrajetSimple[nbSousTrajets];
-            for ()
-            TrajetCompose *TC = new TrajetCompose(nbSousTrajets, )
+            TrajetSimple *pointeurTS = new TrajetSimple[nbSousTrajets];
+            for (int i = 0; i < nbSousTrajets; i++)
+            {
+                // TODO: Initialize TrajetSimple array
+            }
+            TrajetCompose *TC = new TrajetCompose(nbSousTrajets, pointeurTS);
         }
     }
 

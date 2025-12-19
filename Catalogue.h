@@ -59,7 +59,7 @@ public:
 
     void SauvegardeSansCritere() const;
 
-    void ReconstruireCatalogue(string nom_catalogue);
+    void ReconstruireCatalogue(char* nom_catalogue);
 
     //-------------------------------------------- Constructeurs - destructeur
 
