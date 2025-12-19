@@ -191,13 +191,17 @@ void Catalogue::SauvegardeSansCritere() const
         Trajet *trajetCourant = courant->trajet;
         int nbSousTrajets = trajetCourant->GetNbTrajets();
         file << nbSousTrajets << ";";
-        file << trajetCourant->GetDepart() << ";";
-        char **listeArrivees = trajetCourant->GetArrivees();
-        for (int i = 0; i < nbSousTrajets + 1; ++i)
+
+        char** listeArrivees = trajetCourant->GetArrivees();
+        char** listeMoyens = trajetCourant->GetMoyens();
+
+        file << trajetCourant->GetDepart() << ";" << listeArrivees[0] << ";" << listeMoyens[0] << ";";
+
+        for (int i = 0; i < nbSousTrajets; ++i)
         {
-            file << listeArrivees[i] << ";";
+            file << listeArrivees[i-1] << ";" << listeArrivees[i] << ";" << listeMoyens[i] << ";"; 
         }
-        courant = courant->suivant;
+        
     }
 
     file.close();
@@ -220,11 +224,10 @@ void Catalogue::ReconstruireCatalogue(char *nom_catalogue)
 
     while (file >> temp)
     {
-        row.clear();
+        row.clear(); // On clean l'ancien vecteur
+        getline(file, line); // On récupère une ligne qu'on met dans line
 
-        getline(file, line);
-
-        stringstream s(line);
+        stringstream s(line); // on créé un objet stringstream qu'on peut manipuler
 
         while (getline(s, word, ';'))
         {
@@ -237,7 +240,7 @@ void Catalogue::ReconstruireCatalogue(char *nom_catalogue)
             TrajetSimple *pointeurTS = new TrajetSimple[nbSousTrajets];
             for (int i = 0; i < nbSousTrajets; i++)
             {
-                // TODO: Initialize TrajetSimple array
+                pointeurTS[i] = TrajetSimple(1, row[1].c_str(), row[2].c_str(), row[3].c_str());
             }
             TrajetCompose *TC = new TrajetCompose(nbSousTrajets, pointeurTS);
         }

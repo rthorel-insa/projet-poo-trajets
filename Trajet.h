@@ -46,6 +46,8 @@ public:
     // Mode d'emploi : Retourne la liste des arrivées du trajet
     // Contrat : Retourne un tableau de pointeurs vers des chaînes de caractères
 
+    virtual char **GetMoyens() const = 0;
+
     int GetNbTrajets() const { return nbSousTrajets; }
     // Mode d'emploi : Retourne le nombre de sous-trajets composant ce trajet
     // Contrat : Retourne un entier >= 1

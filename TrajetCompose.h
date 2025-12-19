@@ -49,6 +49,8 @@ public:
     // Mode d'emploi : Retourne la liste de toutes les arrivées des sous-trajets
     // Contrat : Retourne un tableau de pointeurs vers des chaînes de caractères
 
+    char **GetMoyens() const override;
+
     //-------------------------------------------- Constructeurs - destructeur
     TrajetCompose(int nbSousTrajets_p, TrajetSimple *listeTrajetsSimple_p);
     // Mode d'emploi : Construit un trajet composé à partir d'un tableau de trajets simples
@@ -75,6 +77,7 @@ protected:
     //----------------------------------------------------- Attributs protégés
     CelluleTrajetSimple *ensembleTrajetsSimples;
     char **listeArrivees;
+    char **listeMoyens;
 };
 
 #endif // TrajetCompose_H

@@ -33,7 +33,7 @@ void TrajetCompose::AfficheTrajet() const
     // Affichage de chaque segment du trajet composé
     while (courant != NULL)
     {
-        cout << " de " << (courant->trajet)->GetDepart() << " à " << (courant->trajet)->GetArrivees()[0] << " en " << (courant->trajet)->GetMoyen();
+        cout << " de " << (courant->trajet)->GetDepart() << " à " << (courant->trajet)->GetArrivees()[0] << " en " << (courant->trajet)->GetMoyens()[0];
         courant = courant->suivant;
         if (courant != NULL)
         {
@@ -66,6 +66,20 @@ char **TrajetCompose::GetArrivees()
         courant = courant->suivant;
     }
     return listeArrivees;
+} //----- Fin de GetArrivees
+
+char **TrajetCompose::GetMoyens() const
+// Algorithme : Parcourt tous les sous-trajets et remplit le tableau des arrivées
+{
+    CelluleTrajetSimple *courant = ensembleTrajetsSimples;
+    int count = 0;
+    while (courant != NULL)
+    {
+        listeMoyens[count] = ((courant->trajet)->GetMoyens())[0];
+        count++;
+        courant = courant->suivant;
+    }
+    return listeMoyens;
 } //----- Fin de GetArrivees
 
 //-------------------------------------------- Constructeurs - destructeur

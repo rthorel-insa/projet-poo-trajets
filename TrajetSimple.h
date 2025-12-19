@@ -39,7 +39,7 @@ public:
     // Mode d'emploi : Retourne la liste des arrivées (une seule pour un trajet simple)
     // Contrat : Retourne un tableau de pointeurs vers des chaînes de caractères
 
-    char *GetMoyen() const;
+    char **GetMoyens() const override;
     // Mode d'emploi : Retourne le moyen de transport utilisé
     // Contrat : Retourne un pointeur valide vers une chaîne de caractères
 
@@ -129,6 +129,7 @@ protected:
     char *arrivee;
     char *moyen;
     char **listeArrivees;
+    char **listeMoyens;
 };
 
 #endif // TrajetSimple_H
