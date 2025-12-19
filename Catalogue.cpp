@@ -14,6 +14,7 @@
 using namespace std;
 #include <iostream>
 #include <cstring>
+#include <fstream>
 
 //------------------------------------------------------ Include personnel
 #include "Trajet.h"
@@ -173,6 +174,69 @@ void Catalogue::RechercheComplexeRecursive(char *depart, char *arrivee, int gard
         courant = courant->suivant;
     }
 } //----- Fin de RechercheComplexeRecursive
+
+void Catalogue::SauvegardeSansCritere() const
+// Algorithme : 
+{
+    fstream file;
+    file.open('catalogue.csv', out | app);
+    
+    CelluleTrajet *courant = ensembleTrajets;
+    while (courant != NULL)
+    {
+        Trajet* trajetCourant = courant->trajet;
+        int nbSousTrajets = trajetCourant->GetNbTrajets();
+        file << nbSousTrajets << ";";
+        file << trajetCourant->GetDepart() << ";";
+        char** listeArrivees = trajetCourant->GetArrivees();
+        for (int i = 0; i < nbSousTrajets+1; ++i)
+        {
+            file << listeArrivees[i] << ";";
+        }
+        courant = courant->suivant;
+    }
+
+    file.close();
+} //----- Fin de SauvegardeSansCritere
+
+void Catalogue::ReconstruireCatalogue(string nom_catalogue) 
+// Algorithme : 
+{
+    fstream file;
+    file.open(nom_catalogue, in);
+
+    CelluleTrajet *courant = ensembleTrajets;
+    while (courant != NULL)
+    {
+        courant->suivant;
+    }
+    
+    vector<string> row;
+    string line, word, temp;
+
+    while (file >> temp)
+    {
+        row.clear();
+
+        getline(file, line);
+
+        stringstream s(line);
+
+        while (getline(s,word, ';'))
+        {
+            row.push_back(word);
+        }
+
+        int nbSousTrajets = row[0];
+        if (nbSousTrajets > 1)
+        {
+            TrajetSimple* pointeurTS = new TrajetSimple[nbSousTrajets];
+            for ()
+            TrajetCompose *TC = new TrajetCompose(nbSousTrajets, )
+        }
+    }
+
+} //----- Fin de ReconstruireCatalogue
 
 //-------------------------------------------- Constructeurs - destructeur
 Catalogue::Catalogue()

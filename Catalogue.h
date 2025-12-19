@@ -57,6 +57,10 @@ public:
     //                 garde_fou limite le nombre maximum de trajets composés
     // Contrat : depart et arrivee doivent être des pointeurs valides, garde_fou > 0
 
+    void SauvegardeSansCritere() const;
+
+    void ReconstruireCatalogue(string nom_catalogue);
+
     //-------------------------------------------- Constructeurs - destructeur
 
     Catalogue();
