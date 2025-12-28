@@ -61,6 +61,12 @@ public:
 
     void ReconstruireCatalogue(char* nom_catalogue);
 
+    void SauvegardeSelonType(char* type) const;
+
+    void SauvegardeSelonVille(char* depart_demandee, char* arrivee_demandee) const;
+
+    void SauvegardeSelection() const;
+
     //-------------------------------------------- Constructeurs - destructeur
 
     Catalogue();

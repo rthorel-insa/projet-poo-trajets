@@ -41,7 +41,7 @@ char **TrajetSimple::GetArrivees()
     return listeArrivees;
 } //----- Fin de GetArrivees
 
-char *TrajetSimple::GetMoyens() const
+char **TrajetSimple::GetMoyens()
 // Algorithme : Retourne simplement le pointeur vers la chaîne de caractères moyen
 {
     listeMoyens = &moyen;

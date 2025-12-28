@@ -27,6 +27,8 @@ int main()
         cout << "2. Ajouter un trajet au catalogue" << endl;
         cout << "3. Recherche de trajet direct" << endl;
         cout << "4. Recherche avec escales" << endl;
+        cout << "5. Sauvegarde catalogue" << endl;
+        cout << "6. Restitution catalogue" << endl;
 
         int choix;
         cin >> choix;
@@ -156,6 +158,16 @@ int main()
             delete[] tab_dep;
             delete[] tab_arr;
             break;
+        }
+        case 5:
+        {
+            cout << "Quel type de sauvegarde souhaiteriez vous :" << endl;
+            cout << "1. Sans critère" << endl;
+            cout << "2. Uniquement trajets simples" << endl;
+            cout << "3. Uniquement trajets composés" << endl;
+            cout << "4. Selon ville de départ/arrivée" << endl;
+            cout << "5. Selon une sélection" << endl;
+            cout << "6. Retour" << endl;
         }
         default:
             cout << "Réessayer" << endl;

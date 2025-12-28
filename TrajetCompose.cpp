@@ -68,7 +68,7 @@ char **TrajetCompose::GetArrivees()
     return listeArrivees;
 } //----- Fin de GetArrivees
 
-char **TrajetCompose::GetMoyens() const
+char **TrajetCompose::GetMoyens()
 // Algorithme : Parcourt tous les sous-trajets et remplit le tableau des arrivées
 {
     CelluleTrajetSimple *courant = ensembleTrajetsSimples;

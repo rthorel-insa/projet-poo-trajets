@@ -201,11 +201,105 @@ void Catalogue::SauvegardeSansCritere() const
         {
             file << listeArrivees[i-1] << ";" << listeArrivees[i] << ";" << listeMoyens[i] << ";"; 
         }
-        
+        courant = courant->suivant;
     }
 
     file.close();
 } //----- Fin de SauvegardeSansCritere
+
+void Catalogue::SauvegardeSelonType(char* type) const
+{
+    fstream file;
+    file.open("catalogue.csv", ios::out | ios::app);
+
+    CelluleTrajet *courant = ensembleTrajets;
+    while (courant != NULL)
+    {
+        Trajet *trajetCourant = courant->trajet;
+        int nbSousTrajets = trajetCourant->GetNbTrajets();
+
+        if (((strcmp(type, "TC") == 0) && (nbSousTrajets > 1)) || ((strcmp(type, "TS")) && (nbSousTrajets == 1)))
+        {         
+            file << nbSousTrajets << ";";
+
+            char** listeArrivees = trajetCourant->GetArrivees();
+            char** listeMoyens = trajetCourant->GetMoyens();
+
+            file << trajetCourant->GetDepart() << ";" << listeArrivees[0] << ";" << listeMoyens[0] << ";";
+
+            for (int i = 0; i < nbSousTrajets; ++i)
+            {
+                file << listeArrivees[i-1] << ";" << listeArrivees[i] << ";" << listeMoyens[i] << ";"; 
+            }
+        }
+        courant = courant->suivant;
+    }
+
+    file.close();
+}
+
+void Catalogue::SauvegardeSelonVille(char* depart_demandee, char* arrivee_demandee) const
+{
+    fstream file;
+    file.open("catalogue.csv", ios::out | ios::app);
+
+    CelluleTrajet *courant = ensembleTrajets;
+    while (courant != NULL)
+    {
+        Trajet *trajetCourant = courant->trajet;
+        int nbSousTrajets = trajetCourant->GetNbTrajets();
+        char* depart = trajetCourant->GetDepart();
+        char** listeArrivees = trajetCourant->GetArrivees();
+        char** listeMoyens = trajetCourant->GetMoyens();
+
+        if ((depart_demandee == NULL) && (arrivee_demandee == NULL))
+        {
+            cout << "Erreur" << endl;
+            return;
+        }
+        else
+        {
+            if ((depart_demandee != NULL) && (arrivee_demandee != NULL))
+            {
+                if ((strcmp(depart, depart_demandee) == 0) && (strcmp(listeArrivees[nbSousTrajets-1], arrivee_demandee) == 0))
+                {
+                    file << nbSousTrajets << ";";
+                    file << trajetCourant->GetDepart() << ";" << listeArrivees[0] << ";" << listeMoyens[0] << ";";
+                    for (int i = 0; i < nbSousTrajets; ++i)
+                    {
+                        file << listeArrivees[i-1] << ";" << listeArrivees[i] << ";" << listeMoyens[i] << ";"; 
+                    }
+                }
+            }
+            else if ((arrivee_demandee != NULL) && (depart_demandee == NULL))
+            {
+                if (strcmp(arrivee_demandee, listeArrivees[nbSousTrajets-1]) == 0)
+                {
+                    file << nbSousTrajets << ";";
+                    file << trajetCourant->GetDepart() << ";" << listeArrivees[0] << ";" << listeMoyens[0] << ";";
+                    for (int i = 0; i < nbSousTrajets; ++i)
+                    {
+                        file << listeArrivees[i-1] << ";" << listeArrivees[i] << ";" << listeMoyens[i] << ";"; 
+                    }
+                }
+            }
+            else
+            {
+                if (strcmp(depart_demandee, depart) == 0)
+                {
+                    file << nbSousTrajets << ";";
+                    file << trajetCourant->GetDepart() << ";" << listeArrivees[0] << ";" << listeMoyens[0] << ";";
+                    for (int i = 0; i < nbSousTrajets; ++i)
+                    {
+                        file << listeArrivees[i-1] << ";" << listeArrivees[i] << ";" << listeMoyens[i] << ";"; 
+                    }
+                }
+            }
+        }   
+        courant = courant->suivant;        
+    }
+    file.close();
+}
 
 void Catalogue::ReconstruireCatalogue(char *nom_catalogue)
 // Algorithme :
@@ -217,7 +311,7 @@ void Catalogue::ReconstruireCatalogue(char *nom_catalogue)
     while (courant != NULL)
     {
         courant->suivant;
-    }
+    } // On se met à la fin du catalogue courant
 
     vector<string> row;
     string line, word, temp;
@@ -235,14 +329,26 @@ void Catalogue::ReconstruireCatalogue(char *nom_catalogue)
         }
 
         int nbSousTrajets = atoi(row[0].c_str());
-        if (nbSousTrajets > 1)
+        TrajetSimple *pointeurTS = new TrajetSimple[nbSousTrajets];
+        for (int i = 0; i < nbSousTrajets; i++)
         {
-            TrajetSimple *pointeurTS = new TrajetSimple[nbSousTrajets];
-            for (int i = 0; i < nbSousTrajets; i++)
-            {
-                pointeurTS[i] = TrajetSimple(1, row[1].c_str(), row[2].c_str(), row[3].c_str());
-            }
-            TrajetCompose *TC = new TrajetCompose(nbSousTrajets, pointeurTS);
+            pointeurTS[i] = TrajetSimple(1, &row[1 + 3*i][0], &row[2 + 3*i][0], &row[3 + 3*i][0]); // le & et [0] sert à transformer un string en char* et le 3*i sert à aller chercher la destination suivante dans le trajet composé
+        }
+
+        CelluleTrajet *nvCell = new CelluleTrajet;
+        courant->suivant = nvCell;
+        nvCell->suivant = NULL;
+        courant = nvCell; 
+
+        if (nbSousTrajets > 1)
+        {    
+            TrajetCompose *TC = new TrajetCompose(nbSousTrajets, pointeurTS);   
+            nvCell->trajet = TC;  
+        }
+        else
+        {
+            TrajetSimple *TS = new TrajetSimple(pointeurTS[0]); 
+            nvCell->trajet = TS;
         }
     }
 

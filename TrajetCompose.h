@@ -49,7 +49,7 @@ public:
     // Mode d'emploi : Retourne la liste de toutes les arrivées des sous-trajets
     // Contrat : Retourne un tableau de pointeurs vers des chaînes de caractères
 
-    char **GetMoyens() const override;
+    char **GetMoyens();
 
     //-------------------------------------------- Constructeurs - destructeur
     TrajetCompose(int nbSousTrajets_p, TrajetSimple *listeTrajetsSimple_p);
