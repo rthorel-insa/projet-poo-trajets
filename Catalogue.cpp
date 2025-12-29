@@ -302,57 +302,112 @@ void Catalogue::SauvegardeSelonVille(char* depart_demandee, char* arrivee_demand
 }
 
 void Catalogue::ReconstruireCatalogue(char *nom_catalogue)
-// Algorithme :
 {
-    fstream file;
-    file.open(nom_catalogue, ios::in);
+    cout << "Début de la fonction Reconstruire" << endl;
+    ifstream file(nom_catalogue); // Utilisation de ifstream pour la lecture (plus sûr)
 
+    if (!file) {
+        cerr << "Erreur : Impossible d'ouvrir le fichier." << endl;
+        return;
+    }
+
+    // --- ÉTAPE 1 : SE PLACER À LA FIN DE LA LISTE EXISTANTE ---
     CelluleTrajet *courant = ensembleTrajets;
-    while (courant != NULL)
-    {
-        courant->suivant;
-    } // On se met à la fin du catalogue courant
+    
+    // Si la liste n'est pas vide, on avance jusqu'au dernier élément
+    if (courant != NULL) {
+        while (courant->suivant != NULL) {
+            courant = courant->suivant;
+        }
+    }
+    cout << "Positionnement en fin de liste terminé." << endl;
 
     vector<string> row;
-    string line, word, temp;
+    string line, word;
 
-    while (file >> temp)
+    // --- ÉTAPE 2 : LECTURE DU FICHIER LIGNE PAR LIGNE ---
+    while (getline(file, line))
     {
-        row.clear(); // On clean l'ancien vecteur
-        getline(file, line); // On récupère une ligne qu'on met dans line
+        if (line.empty()) continue; // On ignore les lignes vides
 
-        stringstream s(line); // on créé un objet stringstream qu'on peut manipuler
+        stringstream s(line);
+        row.clear();
 
-        while (getline(s, word, ';'))
-        {
+        while (getline(s, word, ';')) {
             row.push_back(word);
         }
 
+        // SÉCURITÉ : On vérifie qu'on a bien lu des données
+        if (row.empty()) continue;
+
         int nbSousTrajets = atoi(row[0].c_str());
-        TrajetSimple *pointeurTS = new TrajetSimple[nbSousTrajets];
+        
+        // --- ÉTAPE 3 : PRÉPARATION DES DONNÉES (Ton tableau de TrajetSimple) ---
+        
+        // Note : Cela suppose que TrajetSimple a un constructeur par défaut
+        TrajetSimple *tableauTS = new TrajetSimple[nbSousTrajets]; 
+
         for (int i = 0; i < nbSousTrajets; i++)
         {
-            pointeurTS[i] = TrajetSimple(1, &row[1 + 3*i][0], &row[2 + 3*i][0], &row[3 + 3*i][0]); // le & et [0] sert à transformer un string en char* et le 3*i sert à aller chercher la destination suivante dans le trajet composé
+            // Calcul des index pour récupérer VilleDepart, VilleArrivee, Transport
+            // Format supposé : nb; Dep1; Arr1; Trans1; Dep2; Arr2; Trans2...
+            int idxDep = 1 + (3 * i);
+            int idxArr = 2 + (3 * i);
+            int idxTra = 3 + (3 * i);
+
+            // Sécurité anti-crash si la ligne est corrompue
+            if (idxTra >= row.size()) {
+                cerr << "Erreur : Ligne mal formée dans le fichier." << endl;
+                break; 
+            }
+
+            // On utilise c_str() et un cast (char*) pour correspondre à tes constructeurs
+            // C'est plus sûr que &row[...][0]
+            tableauTS[i] = TrajetSimple(
+                1, 
+                (char*)row[idxDep].c_str(), 
+                (char*)row[idxArr].c_str(), 
+                (char*)row[idxTra].c_str()
+            );
         }
 
+        // --- ÉTAPE 4 : CRÉATION DE LA CELLULE ET DU TRAJET FINAL ---
+        
         CelluleTrajet *nvCell = new CelluleTrajet;
-        courant->suivant = nvCell;
         nvCell->suivant = NULL;
-        courant = nvCell; 
 
-        if (nbSousTrajets > 1)
-        {    
-            TrajetCompose *TC = new TrajetCompose(nbSousTrajets, pointeurTS);   
-            nvCell->trajet = TC;  
+        if (nbSousTrajets > 1) {
+            // Cas Trajet Composé
+            // On passe le tableau. Attention : TrajetCompose doit gérer la copie ou l'appartenance.
+            nvCell->trajet = new TrajetCompose(nbSousTrajets, tableauTS);
+            cout << "Trajet composé créé." << endl;
+        } 
+        else {
+            // Cas Trajet Simple
+            // On utilise le constructeur de copie pour créer un nouveau TS à partir du tableau
+            nvCell->trajet = new TrajetSimple(tableauTS[0]);
+            cout << "Trajet simple créé." << endl;
         }
-        else
-        {
-            TrajetSimple *TS = new TrajetSimple(pointeurTS[0]); 
-            nvCell->trajet = TS;
+
+        // Nettoyage du tableau temporaire (Important si TrajetCompose fait une copie profonde)
+        // Si TrajetCompose prend juste le pointeur sans copier, enlevez cette ligne !
+        // delete[] tableauTS; 
+
+        // --- ÉTAPE 5 : CHAÎNAGE DANS LA LISTE ---
+        
+        if (ensembleTrajets == NULL) {
+            // Si la liste était vide au début
+            ensembleTrajets = nvCell;
+            courant = nvCell;
+        } else {
+            // Si on avait déjà des éléments, on ajoute à la suite
+            courant->suivant = nvCell;
+            courant = nvCell;
         }
     }
 
-} //----- Fin de ReconstruireCatalogue
+    cout << "Reconstruction terminée." << endl;
+}
 
 //-------------------------------------------- Constructeurs - destructeur
 Catalogue::Catalogue()
